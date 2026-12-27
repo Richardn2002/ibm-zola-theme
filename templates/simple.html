@@ -2,8 +2,9 @@
 {% block content %}
 <main class="iBiIZ" id="main-content">
   <div class="ibm-taxonomy j2gt1">
-    <h1 style="font-size:2.625rem;font-weight:300;line-height:1.19;margin:2rem 0 3rem">{{ page.title }}</h1>
-    {{ page.content | safe }}
+    {# Works for both pages and sections (a section is not listed in its parent's paginator) #}
+    <h1 style="font-size:2.625rem;font-weight:300;line-height:1.19;margin:2rem 0 3rem">{% if page %}{{ page.title }}{% else %}{{ section.title }}{% endif %}</h1>
+    {% if page %}{{ page.content | safe }}{% else %}{{ section.content | safe }}{% endif %}
   </div>
 </main>
 {% endblock content %}

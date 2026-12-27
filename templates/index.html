@@ -27,8 +27,38 @@
             <section class="hgUy9 GBlsk">
               <div class="ibm-site-name">{{ config.extra?.site_name | default(value=config.title) }}</div>
             </section>
-            {{<side_group_home title={config.extra?.categories_label | default(value="Categories")} items={config.extra?.categories | default(value=[])} color="cds--tag--outline"/>}}
-            {{<side_group_home title={config.extra?.tags_label | default(value="Tags")} items={config.extra?.tags | default(value=[])} color="cds--tag--green"/>}}
+            {#- Sidebar lists: use the configured lists when present, otherwise
+                derive them from the `categories` / `tags` taxonomies. -#}
+            {%- set cfg_cats = config.extra?.categories | default(value=[]) -%}
+            {%- set cfg_tags = config.extra?.tags | default(value=[]) -%}
+            {%- set_global has_cat_tax = false -%}
+            {%- set_global has_tag_tax = false -%}
+            {%- for tax in config.taxonomies | default(value=[]) -%}
+              {%- if tax.name == "categories" %}{%- set_global has_cat_tax = true -%}{%- endif -%}
+              {%- if tax.name == "tags" %}{%- set_global has_tag_tax = true -%}{%- endif -%}
+            {%- endfor -%}
+            <section class="hgUy9 v7pWz N9Z8o">
+              <h2 class="eG9du">{{ config.extra?.categories_label | default(value="Categories") }}</h2>
+              <ul class="erAjw XsMPR VPCjD e90yg NZx5r RIahc">
+                {%- if cfg_cats | length > 0 %}
+                  {%- for item in cfg_cats %}{{<pill_li_sidebar label={item.name} url={item.url} color="cds--tag--outline"/>}}{% endfor %}
+                {%- elif has_cat_tax %}
+                  {%- set cat_tax = get_taxonomy(kind="categories") -%}
+                  {%- for term in cat_tax.items %}{{<pill_li_sidebar label={term.name} url={term.permalink} color="cds--tag--outline"/>}}{% endfor %}
+                {%- endif %}
+              </ul>
+            </section>
+            <section class="hgUy9 v7pWz N9Z8o">
+              <h2 class="eG9du">{{ config.extra?.tags_label | default(value="Tags") }}</h2>
+              <ul class="erAjw XsMPR VPCjD e90yg NZx5r RIahc">
+                {%- if cfg_tags | length > 0 %}
+                  {%- for item in cfg_tags %}{{<pill_li_sidebar label={item.name} url={item.url} color="cds--tag--green"/>}}{% endfor %}
+                {%- elif has_tag_tax %}
+                  {%- set tag_tax = get_taxonomy(kind="tags") -%}
+                  {%- for term in tag_tax.items %}{{<pill_li_sidebar label={term.name} url={term.permalink} color="cds--tag--green"/>}}{% endfor %}
+                {%- endif %}
+              </ul>
+            </section>
           </div>
         </div>
       </div>
@@ -40,7 +70,9 @@
       <article class="Rr6O_ lXICR QXfV4 yLUcM" data-testid="blog-post-card">
         <h2 class="_7nzNH _jSo4"><a class="sUX_6 l7Lyp" href="{{ hero.permalink }}"><span class="Ra_jv">{{ hero.title }}</span>{{<icon name="arrow-right" cls="IiMwE hYTSt"/>}}</a></h2>
         {%- if hero.extra?.cover %}{{<coverimg src={hero.permalink ~ hero.extra.cover} alt={hero.extra?.cover_alt | default(value="")} cls="H19Z4"/>}}{% endif %}
-        {{<catlabel cat={hero.extra?.category | default(value="")} icons={config.extra?.category_icons} cls="HDyK_"/>}}
+        {%- set_global hero_cat = hero.extra?.category | default(value="") -%}
+        {%- if not hero_cat and hero.taxonomies?.categories -%}{%- set_global hero_cat = hero.taxonomies.categories | first -%}{%- endif -%}
+        {{<catlabel cat={hero_cat} icons={config.extra?.category_icons} cls="HDyK_"/>}}
         <div class="DcALO p5Y4f">
           {{<byline authors={hero.extra?.authors} date={hero.date} hide_cls="_2Pvpq"/>}}
         </div>
@@ -104,7 +136,9 @@
       <article class="_Acrm lXICR ykoIZ yLUcM" data-testid="blog-post-card">
         <h2 class="_7nzNH CzwQc"><a class="sUX_6 mcJsq" href="{{ p.permalink }}"><span class="Ra_jv">{{ p.title }}</span>{{<icon name="arrow-right" cls="IiMwE"/>}}</a></h2>
         {%- if p.extra?.cover %}{{<coverimg src={p.permalink ~ p.extra.cover} alt={p.extra?.cover_alt | default(value="")} cls="_2tDjF"/>}}{% endif %}
-        {{<catlabel cat={p.extra?.category | default(value="")} icons={config.extra?.category_icons} cls="IDfRh"/>}}
+        {%- set_global p_cat = p.extra?.category | default(value="") -%}
+        {%- if not p_cat and p.taxonomies?.categories -%}{%- set_global p_cat = p.taxonomies.categories | first -%}{%- endif -%}
+        {{<catlabel cat={p_cat} icons={config.extra?.category_icons} cls="IDfRh"/>}}
         <div class="DcALO IGF5a">
           {{<byline authors={p.extra?.authors} date={p.date} hide_cls="_4yqMO"/>}}
         </div>
@@ -124,7 +158,9 @@
         <article class="S4yyl lXICR yLUcM" data-testid="blog-post-card">
           <h2 class="_7nzNH"><a class="sUX_6{% if size == 2 %} uvsby XXLRS{% endif %}" href="{{ p.permalink }}"><span class="Ra_jv">{{ p.title }}</span>{{<icon name="arrow-right" cls="IiMwE"/>}}</a></h2>
           {%- if size == 1 and p.extra?.cover %}{{<coverimg src={p.permalink ~ p.extra.cover} alt={p.extra?.cover_alt | default(value="")}/>}}{% endif %}
-          {{<catlabel cat={p.extra?.category | default(value="")} icons={config.extra?.category_icons}/>}}
+          {%- set_global p_cat = p.extra?.category | default(value="") -%}
+          {%- if not p_cat and p.taxonomies?.categories -%}{%- set_global p_cat = p.taxonomies.categories | first -%}{%- endif -%}
+          {{<catlabel cat={p_cat} icons={config.extra?.category_icons}/>}}
           <div class="DcALO">
             {{<byline authors={p.extra?.authors} date={p.date}/>}}
           </div>

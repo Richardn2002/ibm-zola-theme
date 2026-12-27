@@ -101,6 +101,10 @@
         <section class="hgUy9 v7pWz _102e9">
           <h2 class="eG9du">{{ page.extra?.categories_label | default(value="Categories") }}</h2>
           <ul class="erAjw XsMPR VPCjD e90yg NZx5r RIahc">
+            {%- for c in page.taxonomies?.categories | default(value=[]) %}
+            {%- set cslug = c | slugify -%}
+            {{<pill_li_sidebar label={c} url={"/categories/" ~ cslug ~ "/"} color="cds--tag--outline"/>}}
+            {%- endfor %}
             {%- for c in page.extra?.categories | default(value=[]) %}
             {{<pill_li_sidebar label={c.name} url={c.url} color="cds--tag--outline"/>}}
             {%- endfor %}

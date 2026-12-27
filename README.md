@@ -25,6 +25,9 @@ SIL OFL licensed; icons are from the Carbon icon set, Apache-2.0).
   image (matching the reference). All cells in a row have the same height.
 - Pagination bar below the listing (12 posts per page default).
 - Black footer: your logo, then configurable link groups flowed into 3 columns.
+- `simple.html` works for both pages and sections; use it for an "About"
+  section (`content/about/_index.md`) so that it is not listed in the blog
+  paginator.
 - Content pages: cover (3:2) + title + language-switch button header;
   left sidebar with site name, Tags, Categories; sticky table of contents
   built from the `h1` headings of the markdown (with scroll-spy highlight);
@@ -50,7 +53,7 @@ title = "Research Blog"
 theme = "ibm-research"
 compile_sass = false                    # the theme ships plain CSS
 build_search_index = false
-taxonomies = [{ name = "tags" }]        # optional but recommended
+taxonomies = [{ name = "tags" }, { name = "categories" }]   # optional but recommended
 
 
 [extra]
@@ -67,7 +70,9 @@ about_url = "/about/"
 
 search_placeholder = "Search topics, titles and authors"
 
-# Homepage sidebar lists
+# Homepage sidebar lists (optional)
+# If omitted (or empty), the pills are derived from the `categories` and
+# `tags` taxonomies of the site, linking to /categories/<slug>/ and /tags/<slug>/.
 categories = [
   { name = "News", url = "#" },
   { name = "Research", url = "#" },
@@ -122,11 +127,12 @@ date = 2026-08-25
 
 [taxonomies]
 tags = ["AI", "Foundation Models"]
+categories = ["Release"]     # optional; first one is used as the card label
 
 [extra]
 size = 4                     # 1 | 2 | 4
 cover = "cover.png"          # image co-located in the bundle
-category = "Release"         # mapped to an icon via category_icons
+category = "Release"         # overrides the taxonomy; mapped to an icon via category_icons
 authors = ["Mike Murphy", "Kim Martineau"]   # joined with ", " and " and "
 +++
 ```
