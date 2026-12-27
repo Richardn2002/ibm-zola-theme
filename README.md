@@ -1,0 +1,193 @@
+# ibm-research — a Zola theme
+
+A Zola theme that reproduces the look and feel of the IBM Research website
+([research.ibm.com/blog](https://research.ibm.com/blog) for the listing page and
+the `/projects/*` pages for content pages), including its responsive grid
+geometry, while removing IBM branding: logos are images you supply, and there
+are no IBM company assets in the theme (fonts shipped are IBM Plex, which are
+SIL OFL licensed; icons are from the Carbon icon set, Apache-2.0).
+
+## Layout overview
+
+- Carbon 2× grid: 4 columns up to `42rem`, 8 columns to `66rem`, 16 columns
+  from `66rem`, page capped at `99rem` centered beyond that.
+- Fixed masthead (48px) with: your logo, optional name, **Blog** (always the
+  current section) and **About** links, a search icon that expands a full-width
+  search bar (UI only — search is intentionally not implemented), and a
+  dark-mode toggle button (intentionally not implemented).
+- Homepage sidebar: configurable site name, "Categories" (outline pills) and
+  "Tags" (green pills). On the right: the featured post (first entry of the
+  current page) with cover image on top, then the full-width listing.
+- Listing: the first entry of every page is the hero card; entries with
+  `size = 4` become full-bleed split cards (text left, cover right); other
+  entries flow in a full-width 4-column grid where `size` is the column span
+  (1, 1+1+2, etc. — each row should sum to 4). `size = 2` cells show no cover
+  image (matching the reference). All cells in a row have the same height.
+- Pagination bar below the listing (12 posts per page default).
+- Black footer: your logo, then configurable link groups flowed into 3 columns.
+- Content pages: cover (3:2) + title + language-switch button header;
+  left sidebar with site name, Tags, Categories; sticky table of contents
+  built from the `h1` headings of the markdown (with scroll-spy highlight);
+  markdown body with IBM styles (paragraphs, headings, lists, tables, quotes,
+  code); `---` rules extend as black lines to the right page border;
+  margin notes in the right column area via the `margin` shortcode;
+  optional "Resources" card grid and "Contributors" people grid.
+
+## Installation
+
+Requires **Zola 0.23+** (Tera v2). Copy this directory to
+`themes/ibm-research` in your Zola site and set `theme = "ibm-research"` in
+`config.toml`.
+
+Note: Zola 0.23 runs Tera over your markdown content. If your prose contains
+`{{ ... }}`-like text, wrap it in `{% raw %}...{% endraw %}`.
+
+## Site configuration (`config.toml`)
+
+```toml
+base_url = "https://example.com"
+title = "Research Blog"
+theme = "ibm-research"
+compile_sass = false                    # the theme ships plain CSS
+build_search_index = false
+taxonomies = [{ name = "tags" }]        # optional but recommended
+
+
+[extra]
+site_name = "Research Blog"       # text in the left sidebar top slot
+masthead_name = "Research"        # name next to the logo in the top bar
+logo = "/img/logo.svg"            # masthead logo (dark-on-light)
+logo_dark = "/img/logo-dark.svg"  # footer logo (light-on-dark, falls back to logo)
+logo_alt = "Site logo"
+logo_href = "/"
+
+blog_label = "Blog"
+about_label = "About"
+about_url = "/about/"
+
+search_placeholder = "Search topics, titles and authors"
+
+# Homepage sidebar lists
+categories = [
+  { name = "News", url = "#" },
+  { name = "Research", url = "#" },
+]
+tags = [
+  { name = "AI", url = "/tags/ai/" },
+  { name = "Quantum", url = "#" },
+]
+
+# Footer link groups (each is a column-section; they flow into 3 columns)
+footer_columns = [
+  { title = "Focus areas", links = [
+    { label = "Semiconductors", url = "#" },
+  ]},
+]
+
+# Card category icon mapping (see icons.html for available names)
+[extra.category_icons]
+news = "news"
+research = "research"
+release = "release"
+releases = "release"
+explainer = "explainer"
+"q & as" = "qa"
+puzzle = "puzzle"
+"technical notes" = "news"
+
+# Available icon names: release, research, news, qa, puzzle, explainer,
+# blog, presentation
+```
+
+## Homepage listing
+
+Create `content/_index.md`:
+
+```markdown
++++
+sort_by = "date"
+paginate_by = 12
+paginate_path = "page"
+template = "index.html"
+page_template = "page.html"
++++
+```
+
+Each blog post is a leaf bundle `content/my-post/index.md`:
+
+```toml
++++
+title = "Granite 4.2 brings native reasoning to enterprise agents"
+date = 2026-08-25
+
+[taxonomies]
+tags = ["AI", "Foundation Models"]
+
+[extra]
+size = 4                     # 1 | 2 | 4
+cover = "cover.png"          # image co-located in the bundle
+category = "Release"         # mapped to an icon via category_icons
+authors = ["Mike Murphy", "Kim Martineau"]   # joined with ", " and " and "
++++
+```
+
+`sizes`:
+- the first entry of a page is always shown as the featured hero card
+- `size = 4` (with `cover`) → full-width split card
+- `size = 2` → two columns wide, bigger title, no image
+- `size = 1` (default) → one column with 16:9 cover and metadata
+
+Cards are linked to the post page; tags link to `/tags/<slug>/`.
+
+## Blog content pages (`page.html`)
+
+Page-specific extra fields:
+
+```toml
+[extra]
+language_label = "中文"            # renders the black language-switch button
+language_url = "/zh/my-post/"
+
+tags_label = "Tags"                # sidebar section titles (per page)
+categories_label = "Categories"
+categories = [ { name = "Zurich", url = "#" } ]   # per-page, outline pills
+
+resources_label = "Resources"
+resources = [
+  { type = "Blog Post", title = "…", url = "…", source = "Research Blog", date = "2025-12-05" },
+  # type decides the icon: "Blog" | "News" | "Presentation" (falls back to "news")
+]
+
+contributors_label = "Contributors"
+contributors = [
+  { name = "Abu Sebastian", description = "Manager, …", url = "#", avatar = "photo.jpg", initials = "AS" },
+  # avatar/initials optional: initials are computed from the name otherwise
+]
+```
+
+### Markdown conventions
+
+- `# Heading 1` — section headings; these appear in the sidebar TOC with
+  scroll-spy highlight. Deep headings (`##`, `###`, …) stay in the body.
+- `---` horizontal rules extend to the right page border.
+- Margin notes: `{% <margin> %}note text{% </margin> %}` renders a numbered
+  superscript marker inline and floats the note in the right-hand free column
+  (on small screens it becomes a regular bordered box in the flow).
+- Do not enable syntax highlighting to match the reference code blocks
+  (plain, gray background) — the demo config omits `[markdown.highlighting]`.
+- Figures: use raw HTML
+  `<figure><img src="…"><figcaption>Caption</figcaption></figure>`.
+
+## Typography, colors, spacing
+
+The theme ships the IBM Plex Sans/Mono families and the extracted stylesheet
+of the reference site (Carbon Design System + the site's own component styles),
+reduced to only the rules the templates use. The light "white" Carbon theme is
+used for pages; the footer uses the dark tokens locally.
+
+## JavaScript
+
+One small file (`js/site.js`, ~4KB, vanilla) provides only the presentation
+behaviors: masthead search open/close, mobile menu drawer, the listing search
+box clear button, the TOC scroll-spy and the mobile TOC select jumps. No
+search/filtering/dark-mode functionality is wired up.

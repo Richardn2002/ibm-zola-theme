@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="iBiIZ" data-testid="blog-landing" id="main-content">
+  <h1 class="L0riQ">{{ config.extra?.blog_label | default(value="Blog") }}</h1>
+
+  <div id="search-bar" class="J_l3M PO45W">
+    <div role="search" aria-label="{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}" class="cds--search cds--search--lg iRg2y Gfx2i">
+      <div class="cds--search-magnifier" tabindex="-1">{{<icon name="search-16"/>}}</div>
+      <label id="search-bar-text-search" for="search-bar-text" class="cds--label">{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}</label>
+      <input autoComplete="off" class="cds--search-input js-listing-search" role="searchbox" id="search-bar-text" placeholder="{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}" type="text" value=""/>
+      <button aria-label="Clear search input" class="cds--search-close cds--search-close--hidden js-listing-search-clear" title="Clear search input" type="button">{{<icon name="close-16"/>}}</button>
+    </div>
+    <div class="cds--dropdown__wrapper cds--list-box__wrapper IH1LF id4X7">
+      <div id="search-bar-filter-by" class="cds--dropdown cds--dropdown--lg cds--list-box cds--list-box--lg">
+        <button type="button" class="cds--list-box__field" title="Filter by" aria-expanded="false" aria-haspopup="listbox" tabindex="0"><span class="cds--list-box__label">{{ config.extra?.filter_label | default(value="Filter by") }}</span><div class="cds--list-box__menu-icon">{{<icon name="chevron-down"/>}}</div></button>
+        <ul class="cds--list-box__menu" role="listbox"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="AmB51 Fg24T ZRGUc">
+    <aside class="_8scO4 ioEqj" style="--row:1">
+      <div class="AfgG3 Vr9Tq _16ud0">
+        <div class="kpySY">
+          <div class="FOpJO oGtSN">
+            <section class="hgUy9 GBlsk">
+              <div class="ibm-site-name">{{ config.extra?.site_name | default(value=config.title) }}</div>
+            </section>
+            {{<side_group_home title={config.extra?.categories_label | default(value="Categories")} items={config.extra?.categories | default(value=[])} color="cds--tag--outline"/>}}
+            {{<side_group_home title={config.extra?.tags_label | default(value="Tags")} items={config.extra?.tags | default(value=[])} color="cds--tag--green"/>}}
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    {%- set pages = paginator.pages %}
+    {%- set hero = pages | first %}
+    <div class="_8scO4 _2OuX" style="--row:1">
+      <article class="Rr6O_ lXICR QXfV4 yLUcM" data-testid="blog-post-card">
+        <h2 class="_7nzNH _jSo4"><a class="sUX_6 l7Lyp" href="{{ hero.permalink }}"><span class="Ra_jv">{{ hero.title }}</span>{{<icon name="arrow-right" cls="IiMwE hYTSt"/>}}</a></h2>
+        {%- if hero.extra?.cover %}{{<coverimg src={hero.permalink ~ hero.extra.cover} alt={hero.extra?.cover_alt | default(value="")} cls="H19Z4"/>}}{% endif %}
+        {{<catlabel cat={hero.extra?.category | default(value="")} icons={config.extra?.category_icons} cls="HDyK_"/>}}
+        <div class="DcALO p5Y4f">
+          {{<byline authors={hero.extra?.authors} date={hero.date} hide_cls="_2Pvpq"/>}}
+        </div>
+        {{<card_tags tags={hero.taxonomies.tags or hero.extra?.tags or []} ul_cls="koH5l"/>}}
+      </article>
+    </div>
+  </div>
+
+  <div class="_44oV0">
+    {#- Segment the remaining entries: consecutive size 1/2 entries are grouped into
+        full-width 4-column grids; a size-4 entry with a cover image becomes a
+        full-bleed split card. Segments are rendered in list order. -#}
+    {%- set rest = pages[1:] %}
+    {%- set_global g_segs = "" %}
+    {%- set_global g_col = 1 %}
+    {%- set_global g_row = 1 %}
+    {%- set_global g_open = false %}
+    {%- for p in rest %}
+      {%- set size = p.extra?.size | default(value=1) %}
+      {%- if size == 4 and p.extra?.cover %}
+        {%- set_global g_open = false %}
+        {%- set_global g_segs = g_segs ~ "s" ~ loop.index0 ~ ";" %}
+      {%- else %}
+        {%- if size > 2 %}{%- set size = 2 %}{% endif %}
+        {%- if not g_open %}
+          {%- set_global g_segs = g_segs ~ "g;" %}
+          {%- set_global g_open = true %}
+          {%- set_global g_col = 1 %}
+          {%- set_global g_row = 1 %}
+        {%- endif %}
+        {%- if g_col + size - 1 > 4 %}
+          {%- set_global g_col = 1 %}
+          {%- set_global g_row = g_row + 1 %}
+        {%- endif %}
+        {%- set edge_l = "0" %}
+        {%- if g_col == 1 %}{%- set edge_l = "1" %}{%- endif %}
+        {%- set edge_r = "0" %}
+        {%- if g_col + size - 1 == 4 %}{%- set edge_r = "1" %}{%- endif %}
+        {%- set row1 = "0" %}
+        {%- if g_row == 1 %}{%- set row1 = "1" %}{%- endif %}
+        {%- set_global g_segs = g_segs ~ loop.index0 ~ ":" ~ size ~ ":" ~ edge_l ~ ":" ~ edge_r ~ ":" ~ row1 ~ ";" %}
+        {%- set_global g_col = g_col + size %}
+        {%- if g_col > 4 %}
+          {%- set_global g_col = 1 %}
+          {%- set_global g_row = g_row + 1 %}
+        {%- endif %}
+      {%- endif %}
+    {%- endfor %}
+
+    {%- set_global r_open = false %}
+    {%- set_global r_seen = false %}
+    {%- for seg in g_segs | trim | split(pat=";") %}
+      {%- if seg == "" %}{% continue %}{% endif %}
+      {%- if seg is starting_with(pat="s") %}
+        {%- if r_open %}
+    </ul>
+          {%- set_global r_open = false %}
+        {%- endif %}
+        {%- set pidx = seg | trim_start(pat="s") | int %}
+        {%- set p = rest[pidx] %}
+      <article class="_Acrm lXICR ykoIZ yLUcM" data-testid="blog-post-card">
+        <h2 class="_7nzNH CzwQc"><a class="sUX_6 mcJsq" href="{{ p.permalink }}"><span class="Ra_jv">{{ p.title }}</span>{{<icon name="arrow-right" cls="IiMwE"/>}}</a></h2>
+        {%- if p.extra?.cover %}{{<coverimg src={p.permalink ~ p.extra.cover} alt={p.extra?.cover_alt | default(value="")} cls="_2tDjF"/>}}{% endif %}
+        {{<catlabel cat={p.extra?.category | default(value="")} icons={config.extra?.category_icons} cls="IDfRh"/>}}
+        <div class="DcALO IGF5a">
+          {{<byline authors={p.extra?.authors} date={p.date} hide_cls="_4yqMO"/>}}
+        </div>
+        {{<card_tags tags={p.taxonomies.tags or p.extra?.tags or []} ul_cls="vzVBj"/>}}
+      </article>
+        {%- set_global r_seen = true %}
+      {%- elif seg == "g" %}
+    <ul class="_4tceh ibm-grid{% if not r_seen %} ibm-grid-top{% endif %}">
+        {%- set_global r_open = true %}
+        {%- set_global r_seen = true %}
+      {%- else %}
+        {%- set parts = seg | split(pat=":") %}
+        {%- set ci = parts[0] | int %}
+        {%- set p = rest[ci] %}
+        {%- set size = parts[1] | int %}
+      <li class="_l1Ep ibm-cell ibm-s{{ size }}{% if parts[2] == "1" %} ibm-edge-l{% endif %}{% if parts[3] == "1" %} ibm-edge-r{% endif %}{% if parts[4] == "1" %} ibm-row-1{% endif %}">
+        <article class="S4yyl lXICR yLUcM" data-testid="blog-post-card">
+          <h2 class="_7nzNH"><a class="sUX_6{% if size == 2 %} uvsby XXLRS{% endif %}" href="{{ p.permalink }}"><span class="Ra_jv">{{ p.title }}</span>{{<icon name="arrow-right" cls="IiMwE"/>}}</a></h2>
+          {%- if size == 1 and p.extra?.cover %}{{<coverimg src={p.permalink ~ p.extra.cover} alt={p.extra?.cover_alt | default(value="")}/>}}{% endif %}
+          {{<catlabel cat={p.extra?.category | default(value="")} icons={config.extra?.category_icons}/>}}
+          <div class="DcALO">
+            {{<byline authors={p.extra?.authors} date={p.date}/>}}
+          </div>
+          {{<card_tags tags={p.taxonomies.tags or p.extra?.tags or []} />}}
+        </article>
+      </li>
+      {%- endif %}
+    {%- endfor %}
+    {%- if r_open %}
+    </ul>
+    {%- endif %}
+  </div>
+
+  {%- if paginator.number_pagers > 1 %}
+  <nav aria-label="pagination" class="yexBM Zic58">
+    <ul class="vno_S">
+      {%- set pcur = paginator.current_index %}
+      {%- set plast = paginator.number_pagers %}
+      {%- for i in range(end=plast) %}
+        {%- set pnum = i + 1 %}
+        {%- if pnum == 1 or pnum == plast or (pnum >= pcur - 1 and pnum <= pcur + 1) %}
+      <li><a class="rd4iw" href="{{ paginator.base_url }}{% if pnum > 1 %}{{ paginator.paginate_path | default(value="page") }}/{{ pnum }}/{% endif %}" {% if pnum == pcur %}aria-current="location"{% endif %}>{{ pnum }}</a></li>
+          {%- if pnum == 1 and pcur > 3 %}<li><div class="t4YZj">...</div></li>{% endif %}
+          {%- if pnum == pcur and pcur + 1 < plast - 1 %}<li><div class="t4YZj">...</div></li>{% endif %}
+        {%- endif %}
+      {%- endfor %}
+      {%- if paginator.next %}
+      <li><a aria-label="Next page" class="_3ImIJ" href="{{ paginator.next }}">{{<icon name="chevron-right"/>}}</a></li>
+      {%- endif %}
+    </ul>
+  </nav>
+  {%- endif %}
+</main>
+{% endblock content %}

@@ -1,0 +1,147 @@
+{# Theme components (Tera v2). Components are hygienic: they only see the
+   parameters passed to them. Registered globally once this file exists. #}
+
+{# ------------------------------------------------------------------ icons #}
+{% component icon(name: string, cls: string = "") %}
+{%- set n = name | lower %}
+{%- if n == "blog post" %}{% set n = "blog" %}{% endif %}
+{%- if n == "release" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M6.34 19H17.65V21H6.34z" transform="rotate(-45 11.995 20.002)"></path><path d="M17,30a1,1,0,0,1-.37-.07,1,1,0,0,1-.62-.79l-1-7,2-.28.75,5.27L21,24.52V17a1,1,0,0,1,.29-.71l4.07-4.07A8.94,8.94,0,0,0,28,5.86V4H26.14a8.94,8.94,0,0,0-6.36,2.64l-4.07,4.07A1,1,0,0,1,15,11H7.48L4.87,14.26l5.27.75-.28,2-7-1a1,1,0,0,1-.79-.62,1,1,0,0,1,.15-1l4-5A1,1,0,0,1,7,9h7.59l3.77-3.78A10.92,10.92,0,0,1,26.14,2H29a1,1,0,0,1,1,1V5.86a10.92,10.92,0,0,1-3.22,7.77L23,17.41V25a1,1,0,0,1-.3.71l-5,4a1,1,0,0,1-.7.29Z"></path></svg>
+{%- elif n == "research" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M22 24H18V22h4V18h2v4A2.0021 2.0021 0 0122 24zM10 14H8V10a2.0022 2.0022 0 012-2h4v2H10z"></path><path d="M28,8H24V4a2.0023,2.0023,0,0,0-2-2H4A2.0023,2.0023,0,0,0,2,4V22a2.0023,2.0023,0,0,0,2,2H8v4a2.0023,2.0023,0,0,0,2,2H28a2.0023,2.0023,0,0,0,2-2V10A2.0023,2.0023,0,0,0,28,8Zm0,20H10V24h4V22H10V18H8v4H4V4H22V8H18v2h4v4h2V10h4Z"></path></svg>
+{%- elif n == "news" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M19 10H26V12H19zM19 15H26V17H19zM19 20H26V22H19z"></path><path d="M28,5H4A2.002,2.002,0,0,0,2,7V25a2.0023,2.0023,0,0,0,2,2H28a2.0027,2.0027,0,0,0,2-2V7A2.0023,2.0023,0,0,0,28,5ZM4,7H15V25H4ZM17,25V7H28l.002,18Z"></path></svg>
+{%- elif n == "qa" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M27 25H21a3 3 0 00-3 3v2h2V28a1 1 0 011-1h6a1 1 0 011 1v2h2V28A3 3 0 0027 25zM20 20a4 4 0 104-4A4 4 0 0020 20zm6 0a2 2 0 11-2-2A2 2 0 0126 20zM6 21V20H4v1a7 7 0 007 7h3V26H11A5 5 0 016 21zM19 10H26V12H19zM19 6H29V8H19zM19 2H29V4H19zM11 11H5a3 3 0 00-3 3v2H4V14a1 1 0 011-1h6a1 1 0 011 1v2h2V14A3 3 0 0011 11zM8 10A4 4 0 104 6 4 4 0 008 10zM8 4A2 2 0 116 6 2 2 0 018 4z"></path></svg>
+{%- elif n == "puzzle" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M16 10a6 6 0 00-6 6v8a6 6 0 0012 0V16A6 6 0 0016 10zm-4.25 7.87h8.5v4.25h-8.5zM16 28.25A4.27 4.27 0 0111.75 24v-.13h8.5V24A4.27 4.27 0 0116 28.25zm4.25-12.13h-8.5V16a4.25 4.25 0 018.5 0zM30.66 19.21L24 13v9.1a4 4 0 008 0A3.83 3.83 0 0030.66 19.21zM28 24.35a2.25 2.25 0 01-2.25-2.25V17l3.72 3.47h0A2.05 2.05 0 0130.2 22 2.25 2.25 0 0128 24.35zM0 22.1a4 4 0 008 0V13L1.34 19.21A3.88 3.88 0 000 22.1z"></path></svg>
+{%- elif n == "explainer" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M12,21H4V4H22v8h2V4a2,2,0,0,0-2-2H4A2,2,0,0,0,2,4V21a2,2,0,0,0,2,2h8Z"></path><path d="M30,28.58l-3.11-3.11a6,6,0,1,0-1.42,1.42L28.58,30ZM22,26a4,4,0,1,1,4-4A4,4,0,0,1,22,26Z"></path></svg>
+{%- elif n == "blog" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M4 24H14V26H4zM4 18H14V20H4zM26 14H6a2 2 0 01-2-2V6A2 2 0 016 4H26a2 2 0 012 2v6A2 2 0 0126 14zM6 6v6H26V6zM26 28H20a2 2 0 01-2-2V20a2 2 0 012-2h6a2 2 0 012 2v6A2 2 0 0126 28zm-6-8v6h6V20z"></path></svg>
+{%- elif n == "presentation" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M15 10H17V18H15zM20 14H22V18H20zM10 12H12V18H10z"></path><path d="M25,4H17V2H15V4H7A2,2,0,0,0,5,6V20a2,2,0,0,0,2,2h8v6H11v2H21V28H17V22h8a2,2,0,0,0,2-2V6A2,2,0,0,0,25,4Zm0,16H7V6H25Z"></path></svg>
+{%- elif n == "search" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M29,27.5859l-7.5521-7.5521a11.0177,11.0177,0,1,0-1.4141,1.4141L27.5859,29ZM4,13a9,9,0,1,1,9,9A9.01,9.01,0,0,1,4,13Z"></path></svg>
+{%- elif n == "close" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M17.4141 16L24 9.4141 22.5859 8 16 14.5859 9.4143 8 8 9.4141 14.5859 16 8 22.5859 9.4143 24 16 17.4141 22.5859 24 24 22.5859 17.4141 16z"></path></svg>
+{%- elif n == "moon" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M13.92 3.05A9.04 9.04 0 1028.95 18.08 7.05 7.05 0 0113.92 3.05M16 30A14 14 0 0112 3.27a1 1 0 011.44-1.24A9.05 9.05 0 0016.4 5.1a1 1 0 01.1 1.28 5.05 5.05 0 0010.4 3.1 1 1 0 011.2-.2A9.05 9.05 0 0030 16a14 14 0 01-14 14z"></path></svg>
+{%- elif n == "menu" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M4 6H28V8H4zM4 24H28V26H4zM4 12H28V14H4zM4 18H28V20H4z"></path></svg>
+{%- elif n == "search-16" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M15,14.3L10.7,10c1.9-2.3,1.6-5.8-0.7-7.7S4.2,0.7,2.3,3S0.7,8.8,3,10.7c2,1.7,5,1.7,7,0l4.3,4.3L15,14.3z M2,6.5 C2,4,4,2,6.5,2S11,4,11,6.5S9,11,6.5,11S2,9,2,6.5z"></path></svg>
+{%- elif n == "close-16" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M17.4141 16L24 9.4141 22.5859 8 16 14.5859 9.4143 8 8 9.4141 14.5859 16 8 22.5859 9.4143 24 16 17.4141 22.5859 24 24 22.5859 17.4141 16z"></path></svg>
+{%- elif n == "chevron-down" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M8 11L3 6 3.7 5.3 8 9.6 12.3 5.3 13 6z"></path></svg>
+{%- elif n == "chevron-down-20" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M16 22L6 12 7.4 10.6 16 19.2 24.6 10.6 26 12z"></path></svg>
+{%- elif n == "chevron-right" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M22 16L12 26 10.6 24.6 19.2 16 10.6 7.4 12 6z"></path></svg>
+{%- elif n == "arrow-right" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M18 6L16.57 7.393 24.15 15 4 15 4 17 24.15 17 16.57 24.573 18 26 28 16 18 6z"></path></svg>
+{%- elif n == "globe" -%}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="8" cy="8" rx="3.1" ry="6.2" fill="none" stroke="currentColor" stroke-width="1"/><path d="M2 8h12M2.6 5.4h10.8M2.6 10.6h10.8" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+{%- else %}
+{# generic document icon as fallback #}
+<svg{% if cls %} class="{{ cls }}"{% endif %} focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M19 10H26V12H19zM19 15H26V17H19zM19 20H26V22H19z"></path><path d="M28,5H4A2.002,2.002,0,0,0,2,7V25a2.0023,2.0023,0,0,0,2,2H28a2.0027,2.0027,0,0,0,2-2V7A2.0023,2.0023,0,0,0,28,5ZM4,7H15V25H4ZM17,25V7H28l.002,18Z"></path></svg>
+{%- endif -%}
+{% endcomponent icon %}
+
+{# ------------------------------------------------------------- tag pills #}
+{% component pill(label: string, url: string, color: string) %}
+<a class="cds--tag cds--tag--operational qvDkO JPTsZ {{ color }}" href="{{ url }}"><span title="{{ label }}"><span title="{{ label }}" class="cds--tag__label" dir="auto">{{ label }}</span></span></a>
+{% endcomponent pill %}
+
+{% component pill_li_sidebar(label: string, url: string, color: string) %}
+<li class="tAqXo SltpH rQp5_ XB7Ya uC739">{{<pill label={label} url={url} color={color}/>}}</li>
+{% endcomponent pill_li_sidebar %}
+
+{% component pill_li_card(label: string, url: string, color: string) %}
+<li class="_1Xc4y _2L4ug RKLMK sacSN _75OjW">{{<pill label={label} url={url} color={color}/>}}</li>
+{% endcomponent pill_li_card %}
+
+{# A sidebar group: title + list of pills.
+   items: [{name, url}] #}
+{% component side_group(title: string, items, color: string) %}
+<section class="hgUy9 v7pWz _102e9">
+  <h2 class="eG9du">{{ title }}</h2>
+  <ul class="erAjw XsMPR VPCjD e90yg NZx5r RIahc">
+    {%- for item in items %}
+    {{<pill_li_sidebar label={item.name} url={item.url} color={color}/>}}
+    {%- endfor %}
+  </ul>
+</section>
+{% endcomponent side_group %}
+
+{# Homepage sidebar variant (extra breakpoint classes) #}
+{% component side_group_home(title: string, items, color: string) %}
+<section class="hgUy9 v7pWz N9Z8o">
+  <h2 class="eG9du">{{ title }}</h2>
+  <ul class="erAjw XsMPR VPCjD e90yg NZx5r RIahc">
+    {%- for item in items %}
+    {{<pill_li_sidebar label={item.name} url={item.url} color={color}/>}}
+    {%- endfor %}
+  </ul>
+</section>
+{% endcomponent side_group_home %}
+
+{# Card metadata block: authors joined with ", " and " and " + date #}
+{% component byline(authors, date, hide_cls: string = "") %}
+<div>
+  {%- if authors is string %}
+  <div class="u0Z9b {{ hide_cls }}">{{ authors }}</div>
+  {%- elif authors %}
+  <div class="u0Z9b {{ hide_cls }}">
+    {%- if authors | length == 1 -%}{{ authors[0] }}
+    {%- else -%}
+    {%- for a in authors -%}
+    {%- if loop.last %} and {{ a }}{%- elif loop.first %}{{ a }}{%- else %}, {{ a }}{%- endif -%}
+    {%- endfor -%}
+    {%- endif -%}
+  </div>
+  {%- endif %}
+  <div><time datetime="{{ date }}">{{ date | date(format="%e %b %Y") | trim }}</time></div>
+</div>
+{% endcomponent byline %}
+
+{# Category icon+label block. icons = config.extra.category_icons map, cat = category name #}
+{% component catlabel(cat, icons, cls: string = "") %}
+{%- if cat %}
+<div class="TbDip hZvCJ {{ cls }}">
+  {%- set key = cat | lower -%}
+  {%- set icon_name = "" -%}
+  {%- if icons -%}
+    {%- if key in icons %}{%- set icon_name = icons[key] -%}
+    {%- elif cat in icons %}{%- set icon_name = icons[cat] -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if icon_name -%}{{<icon name={icon_name}/>}}{%- endif -%}
+  {{ cat }}
+</div>
+{%- endif %}
+{% endcomponent catlabel %}
+
+{# Cover image wrapper (absolute fill, object-fit cover) #}
+{% component coverimg(src, alt: string = "", cls: string = "") %}
+<div class="_6OKcI {{ cls }}"><span class="ibm-img-wrap"><img src="{{ src }}" alt="{{ alt }}" {% if "H19Z4" not in cls %}loading="lazy"{% endif %} decoding="async"></span></div>
+{% endcomponent coverimg %}
+
+{# Card tag list (green pills) #}
+{% component card_tags(tags, ul_cls: string = "") %}
+{%- if tags and tags | length > 0 %}
+<ul class="{{ ul_cls }} erAjw CbF1f rwskB Pjeam voCtV bC_Vu">
+  {%- for t in tags %}
+  {%- set slug = t | slugify -%}
+  {{<pill_li_card label={t} url={"/tags/" ~ slug ~ "/"} color="cds--tag--green-10"/>}}
+  {%- endfor %}
+</ul>
+{%- endif %}
+{% endcomponent card_tags %}
+
+{# ------------------------------------------------------- margin note ----- #}
+{# Used from markdown content: {% <margin> %}Note text{% </margin> %} #}
+{% component margin() %}
+<span class="mn"><sup class="mn__mark"></sup><span class="mn__note" role="note">{{ body | markdown(inline=true) }}</span></span>
+{% endcomponent margin %}

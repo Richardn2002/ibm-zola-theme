@@ -1,0 +1,11 @@
+name = "ibm-research"
+description = "A Zola theme replicating the IBM Research blog layout and aesthetics"
+license = "MIT"
+homepage = "https://example.com"
+min_version = "0.23.0"
+
+[author]
+name = "You"
+homepage = ""
+
+[extra]

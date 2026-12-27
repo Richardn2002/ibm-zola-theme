@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="{{ config.extra?.language | default(value=config.default_language) | default(value="en-US") }}" class="NrgvD" style="--c4d-sticky-header-height: 49px;">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page and page.title %}{{ page.title }} - {% elif section and section.title %}{{ section.title }} - {% endif %}{{ config.title }}</title>
+{%- if config.description %}<meta name="description" content="{{ config.description }}">{% endif %}
+<link rel="icon" type="image/svg+xml" href="{{ config.extra?.logo | default(value="/img/logo.svg") | safe }}" sizes="any">
+<link rel="stylesheet" href="{{ get_url(path="css/site.css") }}">
+{%- block head %}{% endblock head %}
+</head>
+<body>
+{%- set logo = config.extra?.logo | default(value="/img/logo.svg") -%}
+{%- set logo_dark = config.extra?.logo_dark | default(value=logo) -%}
+{%- set logo_href = config.extra?.logo_href | default(value="/") -%}
+{%- set logo_alt = config.extra?.logo_alt | default(value=config.title) -%}
+{%- set mh_name = config.extra?.masthead_name | default(value=config.title) -%}
+{%- set cur = current_section | default(value="blog") -%}
+{%- set about_url = config.extra?.about_url | default(value="") -%}
+<header class="mh" id="mh">
+  <div class="cds--masthead__l0">
+    <div class="cds--header">
+      <button type="button" class="cds--header__menu-toggle mh__burger js-mh-burger" aria-label="Open menu" aria-expanded="false"><span class="mh__i-open">{{<icon name="menu"/>}}</span><span class="mh__i-close" hidden>{{<icon name="close"/>}}</span></button>
+      <div class="cds--header__logo mh__logo">
+        <a href="{{ logo_href }}" aria-label="{{ logo_alt }}"><img src="{{ logo if logo is starting_with(pat="http") else get_url(path=logo | trim_start(pat="/")) }}" alt="{{ logo_alt }}" class="mh__logo-img"></a>
+      </div>
+      {%- if mh_name %}
+      <a class="cds--header__name" href="{{ config.base_url }}">{{ mh_name }}</a>
+      {%- endif %}
+      <div class="cds--header__search">
+        <div class="cds--header__nav-container">
+          <div class="c4d-ce--header__nav-content-container">
+            <div class="cds--header__nav-content">
+              <nav class="cds--header__nav" aria-label="Primary navigation">
+                <div class="cds--sub-content-left"></div>
+                <div class="cds--header__menu-bar">
+                  <div class="mh__nav-item">
+                    <a class="cds--header__menu-item" href="{{ config.base_url }}" {% if cur == "blog" %}data-selected="true"{% endif %}><span class="cds--text-truncate--end">{{ config.extra?.blog_label | default(value="Blog") }}</span></a>
+                  </div>
+                  {%- if about_url %}
+                  <div class="mh__nav-item">
+                    <a class="cds--header__menu-item" href="{{ about_url }}" {% if cur == "about" %}data-selected="true"{% endif %}><span class="cds--text-truncate--end">{{ config.extra?.about_label | default(value="About") }}</span></a>
+                  </div>
+                  {%- endif %}
+                </div>
+                <div class="cds--sub-content-right"></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="mh__search">
+          <button type="button" class="cds--header__action mh__action js-mh-search-open" aria-label="Open search field">{{<icon name="search"/>}}</button>
+        </div>
+        <div class="c4d-ce--header__global__container">
+          <button type="button" class="cds--header__action" aria-label="Switch dark mode" title="Switch dark mode">{{<icon name="moon"/>}}</button>
+        </div>
+      </div>
+    </div>
+    <div class="mh__search-overlay" role="search" aria-hidden="true">
+      <span class="mh__search-overlay-icon">{{<icon name="search"/>}}</span>
+      <input class="cds--header__search--input" type="text" placeholder="{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}" aria-label="{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}">
+      <button type="button" class="cds--header__action js-mh-search-close" aria-label="Close search field">{{<icon name="close"/>}}</button>
+    </div>
+  </div>
+  <div class="mh__scrim" aria-hidden="true"></div>
+  <nav class="mh__drawer" aria-label="Site navigation" aria-hidden="true">
+    <ul>
+      {%- if mh_name %}<li class="mh__drawer-head"><a href="{{ config.base_url }}">{{ mh_name }}</a></li>{% endif %}
+      <li><a href="{{ config.base_url }}" {% if cur == "blog" %}aria-current="page"{% endif %}>{{ config.extra?.blog_label | default(value="Blog") }}</a></li>
+      {%- if about_url %}
+      <li><a href="{{ about_url }}" {% if cur == "about" %}aria-current="page"{% endif %}>{{ config.extra?.about_label | default(value="About") }}</a></li>
+      {%- endif %}
+    </ul>
+  </nav>
+</header>
+{% block content %}{% endblock content %}
+<c4d-footer role="contentinfo" aria-label="footer">
+  <section class="cds--footer__main">
+    <div class="cds--footer__main-container">
+      <div class="cds--footer__logo-container">
+        <div class="cds--footer__logo-row">
+          <c4d-footer-logo>
+            <a class="c4d--footer-logo__link" href="{{ logo_href }}" aria-label="{{ logo_alt }}"><img class="c4d--footer-logo__logo" src="{{ logo_dark if logo_dark is starting_with(pat="http") else get_url(path=logo_dark | trim_start(pat="/")) }}" alt="{{ logo_alt }}"></a>
+          </c4d-footer-logo>
+          <c4d-footer-nav role="navigation" aria-label="Footer navigation">
+            <ul class="cds--footer-nav__container cds--accordion">
+              {%- for col in config.extra?.footer_columns | default(value=[]) %}
+              <c4d-footer-nav-group>
+                <h2 class="cds--footer-nav-group__title">{{ col.title }}</h2>
+                <button type="button" class="ftr-acc js-footer-acc" aria-expanded="false" aria-label="{{ col.title }}"><svg class="ftr-acc__arrow" focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M11 8L6 13 5.3 12.3 9.6 8 5.3 3.7 6 3z"></path></svg><span>{{ col.title }}</span></button>
+                <div class="cds--accordion__wrapper">
+                  <div class="cds--accordion__content">
+                    <ul>
+                      {%- for link in col.links %}
+                      <c4d-footer-nav-item><a class="cds--link cds--footer__link" href="{{ link.url }}">{{ link.label }}</a></c4d-footer-nav-item>
+                      {%- endfor %}
+                    </ul>
+                  </div>
+                </div>
+              </c4d-footer-nav-group>
+              {%- endfor %}
+            </ul>
+          </c4d-footer-nav>
+        </div>
+      </div>
+    </div>
+  </section>
+</c4d-footer>
+<script src="{{ get_url(path="js/site.js") }}" defer></script>
+</body>
+</html>

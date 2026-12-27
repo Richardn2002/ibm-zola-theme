@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set toc_h1 = [h for h in page.toc | default(value=[]) if h.level == 1] %}
+{%- set resources = page.extra?.resources | default(value=[]) %}
+{%- set contributors = page.extra?.contributors | default(value=[]) %}
+<main class="iBiIZ Cu8Rf R_imk" data-testid="project-detail" id="main-content">
+  <div class="Fg24T Y5TZe RPesI ZRGUc">
+    <div class="_8scO4 XcAHk _2OuX" style="--row:1">
+      <header class="_1NetV">
+        <div class="PVLW4">
+          <div class="xSata"></div>
+          {%- if page.extra?.cover %}
+          <span class="ibm-img-wrap"><img src="{{ page.permalink }}{{ page.extra.cover }}" alt="{{ page.extra?.cover_alt | default(value="") }}"></span>
+          {%- endif %}
+        </div>
+        <div class="_8yBUX">
+          <h1 class="Z1qUD">{{ page.title }}</h1>
+          {%- if page.extra?.language_label %}
+          <div class="N8SX2 IIV6k">
+            <div class="GLHYo">
+              <a class="DcOTd _8QzOq jaHwz u_oQQ cds--btn cds--btn--secondary" type="button" href="{{ page.extra.language_url | default(value="#") }}">{{ page.extra.language_label }}{{<icon name="globe"/>}}</a>
+            </div>
+          </div>
+          {%- endif %}
+        </div>
+      </header>
+      <section class="ANnRQ VQCQJ">
+        <div class="yMHW0">
+          <div class="j2gt1">
+            {{ page.content | safe }}
+          </div>
+        </div>
+      </section>
+      {%- if resources | length > 0 %}
+      <section class="eRsn_">
+        <div class="vsw1I">
+          <h2 class="olex3" id="resources">{{ page.extra?.resources_label | default(value="Resources") }}</h2>
+          <div class="msEAD">
+            {%- for r in resources %}
+            <article class="_2Wf2i">
+              <div class="Hc1UC">
+                <div>
+                  <div class="pEfCG">{{<icon name={r.icon or (r.type | lower)}/>}}<span>{{ r.type }}</span></div>
+                  <h3 class="BG21L"><a class="ZWr_f" href="{{ r.url }}">{{ r.title }}</a></h3>
+                </div>
+                <div class="RN5fh">
+                  <span class="p6WYB">{{ r.source }}</span>
+                  <span><time datetime="{{ r.date }}">{{ r.date | date(format="%e %b %Y") | trim }}</time></span>
+                </div>
+              </div>
+            </article>
+            {%- endfor %}
+          </div>
+        </div>
+      </section>
+      {%- endif %}
+      {%- if contributors | length > 0 %}
+      <section class="eRsn_">
+        <div class="yINIr">
+          <h2 class="sZLrX" id="contributors">{{ page.extra?.contributors_label | default(value="Contributors") }}</h2>
+          <div class="_32Jqa" style="--row-gap:3rem;--column-count-sm:4;--item-span-sm:2;--column-count-md:8;--item-span-md:4;--column-count-lg:12;--item-span-lg:3;--column-count-xlg:12;--item-span-xlg:3;--column-count-max:12;--item-span-max:3">
+            {%- for c in contributors %}
+            <article class="x9XPk nghBR X3h_v l5Ud1" data-testid="person-card">
+              <div class="TxPrX" style="--diameter-sm:128px;--diameter-md:128px;--diameter-lg:128px;--diameter-xlg:128px;--diameter-max:128px">
+                {%- if c.initials %}{%- set init = c.initials %}{%- else %}{%- set ws = c.name | split(pat=" ") %}{%- set w1s = ws[0] %}{%- set w2s = ws[-1] %}{%- set init = (w1s[0] | upper) ~ (w2s[0] | upper) %}{%- endif %}
+                <div class="_6aNqt">{{ init }}</div>
+                {%- if c.avatar %}
+                <div class="UPFL4"><span class="ibm-img-wrap"><img src="{{ c.avatar }}" alt="{{ c.name }}" loading="lazy"></span></div>
+                {%- endif %}
+              </div>
+              <div>
+                <h3 class="sdJg8"><a class="fOkxq" href="{{ c.url | default(value="#") }}">{{ c.name }}</a></h3>
+                <div class="_33STo">{{ c.description }}</div>
+              </div>
+            </article>
+            {%- endfor %}
+          </div>
+        </div>
+      </section>
+      {%- endif %}
+    </div>
+    <aside class="_8scO4 ioEqj" style="--row:1">
+      <section class="hgUy9 GBlsk">
+        <div class="ibm-site-name">{{ config.extra?.site_name | default(value=config.title) }}</div>
+      </section>
+      <div class="Kropc FOpJO sU9EM">
+        <section class="hgUy9 v7pWz _102e9">
+          <h2 class="eG9du">{{ page.extra?.tags_label | default(value="Tags") }}</h2>
+          <ul class="erAjw XsMPR VPCjD e90yg NZx5r RIahc">
+            {%- for t in page.taxonomies?.tags | default(value=[]) %}
+            {%- set slug = t | slugify -%}
+            {{<pill_li_sidebar label={t} url={
+                "/tags/" ~ slug ~ "/"} color="cds--tag--green-10"/>}}
+            {%- endfor %}
+            {%- for t in page.extra?.tags | default(value=[]) %}
+            {{<pill_li_sidebar label={t.name} url={t.url} color="cds--tag--green-10"/>}}
+            {%- endfor %}
+          </ul>
+        </section>
+        <section class="hgUy9 v7pWz _102e9">
+          <h2 class="eG9du">{{ page.extra?.categories_label | default(value="Categories") }}</h2>
+          <ul class="erAjw XsMPR VPCjD e90yg NZx5r RIahc">
+            {%- for c in page.extra?.categories | default(value=[]) %}
+            {{<pill_li_sidebar label={c.name} url={c.url} color="cds--tag--outline"/>}}
+            {%- endfor %}
+          </ul>
+        </section>
+      </div>
+      <div class="cds--form-item AuEJJ">
+        <div class="cds--select">
+          <label class="cds--label" for="toc-select"></label>
+          <div class="cds--select-input__wrapper">
+            <select id="toc-select" class="cds--select-input cds--select-input--lg js-toc-select" title="{{ page.title }}">
+              {%- for h in toc_h1 %}
+              <option class="cds--select-option" value="{{ h.id }}">{{ h.title }}</option>
+              {%- endfor %}
+              {%- if resources | length > 0 %}<option class="cds--select-option" value="resources">{{ page.extra?.resources_label | default(value="Resources") }}</option>{% endif %}
+              {%- if contributors | length > 0 %}<option class="cds--select-option" value="contributors">{{ page.extra?.contributors_label | default(value="Contributors") }}</option>{% endif %}
+            </select>
+            <svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--select__arrow" xmlns="http://www.w3.org/2000/svg"><path d="M8 11L3 6 3.7 5.3 8 9.6 12.3 5.3 13 6z"></path></svg>
+          </div>
+        </div>
+      </div>
+      <nav class="_4sQWl Zqwg8 _61169" aria-label="Table of contents">
+        <ul>
+          {%- for h in toc_h1 %}
+          <li><a class="NNvz2 js-toc-link" href="#{{ h.id }}" data-toc-id="{{ h.id }}">{{ h.title }}</a></li>
+          {%- endfor %}
+          {%- if resources | length > 0 %}<li><a class="NNvz2 js-toc-link" href="#resources" data-toc-id="resources">{{ page.extra?.resources_label | default(value="Resources") }}</a></li>{% endif %}
+          {%- if contributors | length > 0 %}<li><a class="NNvz2 js-toc-link" href="#contributors" data-toc-id="contributors">{{ page.extra?.contributors_label | default(value="Contributors") }}</a></li>{% endif %}
+        </ul>
+      </nav>
+    </aside>
+  </div>
+</main>
+{% endblock content %}
