@@ -69,7 +69,7 @@
     <div class="_8scO4 _2OuX" style="--row:1">
       <article class="Rr6O_ lXICR QXfV4 yLUcM" data-testid="blog-post-card">
         <h2 class="_7nzNH _jSo4"><a class="sUX_6 l7Lyp" href="{{ hero.permalink }}"><span class="Ra_jv">{{ hero.title }}</span>{{<icon name="arrow-right" cls="IiMwE hYTSt"/>}}</a></h2>
-        {%- if hero.extra?.cover %}{{<coverimg src={hero.permalink ~ hero.extra.cover} alt={hero.extra?.cover_alt | default(value="")} cls="H19Z4"/>}}{% endif %}
+        {%- if hero.extra?.cover %}{{<coverimg src={hero.permalink | replace(from=config.base_url, to="") ~ hero.extra.cover} alt={hero.extra?.cover_alt | default(value="")} cls="H19Z4"/>}}{% endif %}
         {%- set_global hero_cat = hero.extra?.category | default(value="") -%}
         {%- if not hero_cat and hero.taxonomies?.categories -%}{%- set_global hero_cat = hero.taxonomies.categories | first -%}{%- endif -%}
         {{<catlabel cat={hero_cat} icons={config.extra?.category_icons} cls="HDyK_"/>}}
@@ -135,7 +135,7 @@
         {%- set p = rest[pidx] %}
       <article class="_Acrm lXICR ykoIZ yLUcM" data-testid="blog-post-card">
         <h2 class="_7nzNH CzwQc"><a class="sUX_6 mcJsq" href="{{ p.permalink }}"><span class="Ra_jv">{{ p.title }}</span>{{<icon name="arrow-right" cls="IiMwE"/>}}</a></h2>
-        {%- if p.extra?.cover %}{{<coverimg src={p.permalink ~ p.extra.cover} alt={p.extra?.cover_alt | default(value="")} cls="_2tDjF"/>}}{% endif %}
+        {%- if p.extra?.cover %}{{<coverimg src={p.permalink | replace(from=config.base_url, to="") ~ p.extra.cover} alt={p.extra?.cover_alt | default(value="")} cls="_2tDjF"/>}}{% endif %}
         {%- set_global p_cat = p.extra?.category | default(value="") -%}
         {%- if not p_cat and p.taxonomies?.categories -%}{%- set_global p_cat = p.taxonomies.categories | first -%}{%- endif -%}
         {{<catlabel cat={p_cat} icons={config.extra?.category_icons} cls="IDfRh"/>}}
@@ -157,7 +157,7 @@
       <li class="_l1Ep ibm-cell ibm-s{{ size }}{% if parts[2] == "1" %} ibm-edge-l{% endif %}{% if parts[3] == "1" %} ibm-edge-r{% endif %}{% if parts[4] == "1" %} ibm-row-1{% endif %}">
         <article class="S4yyl lXICR yLUcM" data-testid="blog-post-card">
           <h2 class="_7nzNH"><a class="sUX_6{% if size == 2 %} uvsby XXLRS{% endif %}" href="{{ p.permalink }}"><span class="Ra_jv">{{ p.title }}</span>{{<icon name="arrow-right" cls="IiMwE"/>}}</a></h2>
-          {%- if size == 1 and p.extra?.cover %}{{<coverimg src={p.permalink ~ p.extra.cover} alt={p.extra?.cover_alt | default(value="")}/>}}{% endif %}
+          {%- if size == 1 and p.extra?.cover %}{{<coverimg src={p.permalink | replace(from=config.base_url, to="") ~ p.extra.cover} alt={p.extra?.cover_alt | default(value="")}/>}}{% endif %}
           {%- set_global p_cat = p.extra?.category | default(value="") -%}
           {%- if not p_cat and p.taxonomies?.categories -%}{%- set_global p_cat = p.taxonomies.categories | first -%}{%- endif -%}
           {{<catlabel cat={p_cat} icons={config.extra?.category_icons}/>}}

@@ -9,9 +9,9 @@
     <div class="_8scO4 XcAHk _2OuX" style="--row:1">
       <header class="_1NetV">
         <div class="PVLW4">
-          <div class="xSata"></div>
           {%- if page.extra?.cover %}
-          <span class="ibm-img-wrap"><img src="{{ page.permalink }}{{ page.extra.cover }}" alt="{{ page.extra?.cover_alt | default(value="") }}"></span>
+          <div class="xSata"></div>
+          <span class="ibm-img-wrap"><img src="{{ page.permalink | replace(from=config.base_url, to="") }}{{ page.extra.cover }}" alt="{{ page.extra?.cover_alt | default(value="") }}"></span>
           {%- endif %}
         </div>
         <div class="_8yBUX">
