@@ -7,6 +7,7 @@
 {%- if config.description %}<meta name="description" content="{{ config.description }}">{% endif %}
 <link rel="icon" type="image/svg+xml" href="{{ config.extra?.logo | default(value="/img/logo.svg") | safe }}" sizes="any">
 <link rel="stylesheet" href="{{ get_url(path="css/site.css") }}">
+<link rel="stylesheet" href="{{ get_url(path="css/overrides.css") }}">
 {%- block head %}{% endblock head %}
 </head>
 <body>
@@ -49,17 +50,17 @@
           </div>
         </div>
         <div class="mh__search">
-          <button type="button" class="cds--header__action mh__action js-mh-search-open" aria-label="Open search field">{{<icon name="search"/>}}</button>
+          <button type="button" class="cds--header__action mh__action js-mh-search-open" aria-label="Open search field" aria-expanded="false">{{<icon name="search"/>}}</button>
         </div>
         <div class="c4d-ce--header__global__container">
-          <button type="button" class="cds--header__action" aria-label="Switch dark mode" title="Switch dark mode">{{<icon name="moon"/>}}</button>
+          <button type="button" class="cds--header__action js-dark-toggle" aria-label="Switch dark mode" title="Switch dark mode" aria-pressed="false">{{<icon name="moon"/>}}</button>
+        </div>
+        {#- Search field: takes over the nav area while open (see css/overrides.css) -#}
+        <div class="mh__search-overlay" role="search" aria-hidden="true">
+          <input class="cds--header__search--input" type="text" placeholder="{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}" aria-label="{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}">
+          <button type="button" class="cds--header__action js-mh-search-close" aria-label="Close search field">{{<icon name="close"/>}}</button>
         </div>
       </div>
-    </div>
-    <div class="mh__search-overlay" role="search" aria-hidden="true">
-      <span class="mh__search-overlay-icon">{{<icon name="search"/>}}</span>
-      <input class="cds--header__search--input" type="text" placeholder="{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}" aria-label="{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}">
-      <button type="button" class="cds--header__action js-mh-search-close" aria-label="Close search field">{{<icon name="close"/>}}</button>
     </div>
   </div>
   <div class="mh__scrim" aria-hidden="true"></div>
@@ -85,7 +86,7 @@
           <c4d-footer-nav role="navigation" aria-label="Footer navigation">
             <ul class="cds--footer-nav__container cds--accordion">
               {%- for col in config.extra?.footer_columns | default(value=[]) %}
-              <c4d-footer-nav-group>
+              <c4d-footer-nav-group open>
                 <h2 class="cds--footer-nav-group__title">{{ col.title }}</h2>
                 <button type="button" class="ftr-acc js-footer-acc" aria-expanded="false" aria-label="{{ col.title }}"><svg class="ftr-acc__arrow" focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M11 8L6 13 5.3 12.3 9.6 8 5.3 3.7 6 3z"></path></svg><span>{{ col.title }}</span></button>
                 <div class="cds--accordion__wrapper">

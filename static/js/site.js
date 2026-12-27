@@ -3,7 +3,6 @@
  * Contains only presentation logic:
  *  - masthead search field open/close (search itself is not implemented)
  *  - mobile hamburger drawer
- *  - blog listing search box clear button (filtering is not implemented)
  *  - sticky table-of-contents scroll-spy + mobile TOC "select" jumps
  */
 (function () {
@@ -20,13 +19,17 @@
       openBtn.addEventListener("click", function () {
         mh.classList.add("mh--search-open");
         overlay.setAttribute("aria-hidden", "false");
+        openBtn.setAttribute("aria-expanded", "true");
         if (input) input.focus();
       });
     }
     function closeSearch() {
       mh.classList.remove("mh--search-open");
       if (overlay) overlay.setAttribute("aria-hidden", "true");
-      if (openBtn) openBtn.focus();
+      if (openBtn) {
+        openBtn.setAttribute("aria-expanded", "false");
+        openBtn.focus();
+      }
     }
     if (closeBtn) closeBtn.addEventListener("click", closeSearch);
     document.addEventListener("keydown", function (e) {
@@ -52,7 +55,15 @@
   }
 
   /* ------------------------------------------------ footer accordion */
+  /* the groups render open (desktop shows the links); on small screens they
+     start collapsed and behave as accordions */
+  var compactFooter = window.matchMedia && window.matchMedia("(max-width: 41.98rem)").matches;
   document.querySelectorAll(".js-footer-acc").forEach(function (btn) {
+    var initial = btn.closest("c4d-footer-nav-group");
+    if (initial && compactFooter) {
+      initial.removeAttribute("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
     btn.addEventListener("click", function () {
       var group = btn.closest("c4d-footer-nav-group");
       if (!group) return;
@@ -62,23 +73,6 @@
       btn.setAttribute("aria-expanded", open ? "false" : "true");
     });
   });
-
-  /* ------------------------------------- listing search box: clear button */
-  var listingSearch = document.querySelector(".js-listing-search");
-  if (listingSearch) {
-    var clear = document.querySelector(".js-listing-search-clear");
-    var toggleClear = function () {
-      if (!clear) return;
-      clear.classList.toggle("cds--search-close--hidden", listingSearch.value.length === 0);
-    };
-    listingSearch.addEventListener("input", toggleClear);
-    if (clear)
-      clear.addEventListener("click", function () {
-        listingSearch.value = "";
-        toggleClear();
-        listingSearch.focus();
-      });
-  }
 
   /* --------------------------------------------------------- TOC behaviors */
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".js-toc-link"));

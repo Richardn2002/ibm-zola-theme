@@ -4,21 +4,6 @@
 <main class="iBiIZ" data-testid="blog-landing" id="main-content">
   <h1 class="L0riQ">{{ config.extra?.blog_label | default(value="Blog") }}</h1>
 
-  <div id="search-bar" class="J_l3M PO45W">
-    <div role="search" aria-label="{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}" class="cds--search cds--search--lg iRg2y Gfx2i">
-      <div class="cds--search-magnifier" tabindex="-1">{{<icon name="search-16"/>}}</div>
-      <label id="search-bar-text-search" for="search-bar-text" class="cds--label">{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}</label>
-      <input autoComplete="off" class="cds--search-input js-listing-search" role="searchbox" id="search-bar-text" placeholder="{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}" type="text" value=""/>
-      <button aria-label="Clear search input" class="cds--search-close cds--search-close--hidden js-listing-search-clear" title="Clear search input" type="button">{{<icon name="close-16"/>}}</button>
-    </div>
-    <div class="cds--dropdown__wrapper cds--list-box__wrapper IH1LF id4X7">
-      <div id="search-bar-filter-by" class="cds--dropdown cds--dropdown--lg cds--list-box cds--list-box--lg">
-        <button type="button" class="cds--list-box__field" title="Filter by" aria-expanded="false" aria-haspopup="listbox" tabindex="0"><span class="cds--list-box__label">{{ config.extra?.filter_label | default(value="Filter by") }}</span><div class="cds--list-box__menu-icon">{{<icon name="chevron-down"/>}}</div></button>
-        <ul class="cds--list-box__menu" role="listbox"></ul>
-      </div>
-    </div>
-  </div>
-
   <div class="AmB51 Fg24T ZRGUc">
     <aside class="_8scO4 ioEqj" style="--row:1">
       <div class="AfgG3 Vr9Tq _16ud0">

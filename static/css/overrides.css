@@ -1,0 +1,132 @@
+/* Hand-maintained fixes layered on top of the generated `site.css`.
+ *
+ * Kept in its own file so that `analysis/make-site-css.sh` can be re-run
+ * (it only rewrites `site.css`) without losing them. Loaded after `site.css`
+ * from `templates/base.html`.
+ *
+ * Principles: the layout is flat and geometric — hairlines are exactly 1px,
+ * they run edge to edge, and nothing casts a shadow.
+ */
+
+/* ---------------------------------------------------------------- masthead */
+/* One 1px hairline under the masthead: full viewport width and *inside* the
+   49px masthead box, so the 48px action buttons cannot paint over its right
+   end and the page content starts exactly below it. */
+.mh .cds--masthead__l0 .cds--header {
+  border-block-end: 0;
+  margin-block-end: 0;
+}
+.mh .cds--masthead__l0::after {
+  inset-block-end: 0;
+}
+
+/* The theme's masthead is a single 49px row on every breakpoint, so the
+   page offset must not grow on small screens (no gap under the top bar). */
+.iBiIZ.Cu8Rf {
+  padding-top: 3.0625rem;
+}
+.iBiIZ.R_imk {
+  scroll-padding-top: 3.0625rem;
+}
+
+/* ------------------------------------------------------------ search field */
+/* Opening the masthead search hides the nav and lets the field take over the
+   rest of the header (IBM behaviour): grey field, visible placeholder, 2px
+   brand underline, close button at the right end. */
+.mh__search-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 8100;
+  display: flex;
+  align-items: stretch;
+  background-color: var(--cds-layer-01, #f4f4f4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.11s cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+.mh--search-open .mh__search-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+.mh--search-open .cds--header__nav-container {
+  display: none;
+}
+.mh__search-overlay .cds--header__search--input {
+  flex: 1 1 0%;
+  min-inline-size: 0;
+  inline-size: auto;
+  block-size: 3rem;
+  padding: 0 1rem;
+  border: 0;
+  outline: transparent solid 0.125rem;
+  outline-offset: -0.125rem;
+  background-color: var(--cds-layer-01, #f4f4f4);
+  color: var(--cds-text-primary, #161616);
+  font-size: 1rem;
+  line-height: 1.375;
+}
+/* the base rule hides the placeholder (opacity 0, offset) for the collapsed
+   field; it has to be readable while the field is open */
+.mh__search-overlay .cds--header__search--input::placeholder {
+  position: static;
+  inset-inline-start: 0;
+  opacity: 1;
+  color: var(--cds-text-placeholder, hsla(0, 0%, 9%, 0.4));
+}
+.mh__search-overlay .cds--header__search--input:focus {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: -2px;
+}
+.mh__search-overlay::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  block-size: 0.125rem;
+  background-color: var(--cds-background-brand, #0f62fe);
+}
+.mh__search-overlay .cds--header__action {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border: 0;
+  background-color: var(--cds-layer-01, #f4f4f4);
+  color: var(--cds-icon-secondary, #525252);
+  cursor: pointer;
+}
+.mh__search-overlay .cds--header__action:hover {
+  background-color: var(--cds-background-hover, hsla(0, 0%, 55%, 0.12));
+}
+.mh__search-overlay .cds--header__action:focus {
+  outline: 2px solid var(--cds-focus, #0f62fe);
+  outline-offset: -2px;
+}
+.mh__search-overlay .cds--header__action > svg {
+  fill: var(--cds-icon-secondary, #525252);
+}
+
+/* ------------------------------------------------------------------- flat */
+/* no shadows anywhere: the mobile table-of-contents select used one to
+   separate itself from the content scrolling underneath */
+.AuEJJ {
+  box-shadow: none;
+}
+
+/* ----------------------------------------------------------------- footer */
+/* The "open" rules for the footer link groups in site.css are :host() rules
+   meant for the shadow-DOM footer component; in the flattened markup they
+   never match, so the link lists stayed `display: none`. */
+c4d-footer-nav-group[open] > .cds--accordion__wrapper {
+  display: block;
+  max-block-size: none;
+  opacity: 1;
+  overflow: visible;
+  padding-block: 0;
+}
+@media (max-width: 41.98rem) {
+  c4d-footer-nav-group[open] > .cds--accordion__wrapper {
+    padding-block: 0.5rem 1.5rem;
+  }
+}
