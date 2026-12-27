@@ -159,29 +159,25 @@
 {% endcomponent listing_split %}
 
 {# One row of the listing.
-   `items` is "idx.size,idx.size,..." (indices into `pages`, size = the grid
-   columns the entry asks for) and `cols` is how many of the four columns the
-   row fills. A row that does not fill all four shares its width equally
-   between its cards; a row holding a single entry with a cover becomes a
+   `items` is "idx,idx,..." (indices into `pages`). A row is always four 1x
+   cards, two 2x cards or one 4x card; a single entry with a cover becomes a
    full-width split card instead. #}
-{% component listing_row(items: string, cols: string, pages, base_url: string, icons) %}
+{% component listing_row(items: string, pages, base_url: string, icons) %}
 {%- set cells = items | trim(pat=",") | split(pat=",") -%}
-{%- set first = cells[0] | split(pat=".") -%}
-{%- set p0 = pages[first[0] | int] -%}
-{%- if cols == "1" and cells | length == 1 and p0.extra?.cover -%}
+{%- set n = cells | length -%}
+{%- set p0 = pages[cells[0] | int] -%}
+{%- if n == 1 and p0.extra?.cover -%}
 {{<listing_split p={p0} base_url={base_url} icons={icons}/>}}
 {%- else -%}
-{%- set_global filled = cols != "4" -%}
-<ul class="_4tceh ibm-grid ibm-grid-top{% if filled %} ibm-fill{% endif %}">
+{%- set_global span = 1 -%}
+{%- if n == 2 -%}{%- set_global span = 2 -%}{%- elif n == 1 -%}{%- set_global span = 4 -%}{%- endif -%}
+<ul class="_4tceh ibm-grid ibm-grid-top">
   {%- for cell in cells %}
-    {%- set parts = cell | split(pat=".") -%}
-    {%- set p = pages[parts[0] | int] -%}
-    {%- set_global size = parts[1] | int -%}
-    {%- if filled %}{%- set_global size = 1 -%}{%- endif %}
-  <li class="_l1Ep ibm-cell ibm-s{{ size }} ibm-row-1{% if loop.first %} ibm-edge-l{% endif %}{% if loop.last %} ibm-edge-r{% endif %}">
+  {%- set p = pages[cell | int] -%}
+  <li class="_l1Ep ibm-cell ibm-s{{ span }} ibm-row-1{% if loop.first %} ibm-edge-l{% endif %}{% if loop.last %} ibm-edge-r{% endif %}">
     <article class="S4yyl lXICR yLUcM" data-testid="blog-post-card">
-      <h2 class="_7nzNH"><a class="sUX_6{% if size == 2 %} uvsby XXLRS{% endif %}" href="{{ p.permalink }}"><span class="Ra_jv">{{ p.title }}</span>{{<icon name="arrow-right" cls="IiMwE"/>}}</a></h2>
-      {%- if size == 1 and p.extra?.cover %}{{<coverimg src={p.permalink | replace(from=base_url, to="") ~ p.extra.cover} alt={p.extra?.cover_alt | default(value="")}/>}}{% endif %}
+      <h2 class="_7nzNH"><a class="sUX_6{% if span >= 2 %} uvsby XXLRS{% endif %}" href="{{ p.permalink }}"><span class="Ra_jv">{{ p.title }}</span>{{<icon name="arrow-right" cls="IiMwE"/>}}</a></h2>
+      {%- if span == 1 and p.extra?.cover %}{{<coverimg src={p.permalink | replace(from=base_url, to="") ~ p.extra.cover} alt={p.extra?.cover_alt | default(value="")}/>}}{% endif %}
       {%- set_global cat = p.extra?.category | default(value="") -%}
       {%- if not cat and p.taxonomies?.categories -%}{%- set_global cat = p.taxonomies.categories | first -%}{%- endif -%}
       {{<catlabel cat={cat} icons={icons}/>}}

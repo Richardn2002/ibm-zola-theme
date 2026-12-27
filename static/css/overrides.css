@@ -30,6 +30,15 @@
   scroll-padding-top: 3.0625rem;
 }
 
+/* A square logo (an icon rather than a wordmark) is sized by its height. */
+.mh__logo-img--square {
+  width: auto;
+  height: 2rem;
+}
+.c4d--footer-logo__logo--square {
+  inline-size: 4rem;
+}
+
 /* Dark-mode toggle: moon in light mode, sun in dark mode. */
 .js-dark-toggle .i-sun {
   display: none;
@@ -120,7 +129,8 @@ html.dark .js-dark-toggle .i-sun {
 }
 
 /* -------------------------------------------------------------- listing -- */
-/* The listing is emitted one <ul> per row.
+/* The listing is emitted one <ul> per row, and a row is always four 1x cards,
+   two 2x cards or one 4x card — never three cards.
 
    Hairlines: every card paints a 1px line just above its border box, which
    lands exactly on the previous row's bottom border, so each row boundary is
@@ -138,43 +148,26 @@ html.dark .js-dark-toggle .i-sun {
   border-top: 0;
 }
 
-/* Rows that do not fill the four columns share their width equally between
-   their cards instead of leaving the rest of the row empty. */
-.ibm-grid.ibm-fill {
-  display: flex;
-}
-.ibm-grid.ibm-fill > .ibm-cell {
-  flex: 1 1 0;
-  min-width: 0;
-}
-@media (max-width: 41.98rem) {
-  .ibm-grid.ibm-fill {
-    flex-direction: column;
+/* The 4x piece: it spans the whole row, so at two columns it needs the same
+   full-width treatment the generated stylesheet gives 2x pieces. */
+@media (min-width: 82rem) {
+  .ibm-cell.ibm-s4 {
+    grid-column: span 4;
   }
 }
-
-/* In such a row the edge cards bleed to the page padding edge and the others
-   keep their column separator. The generated rules key this off :nth-child
-   between 42rem and 82rem, which assumes two cards per line. */
-.ibm-grid.ibm-fill > .ibm-cell > .S4yyl {
-  padding-inline: 0;
-  margin-inline: 0;
-  border-right: 1px solid #4d5358;
-}
-.ibm-grid.ibm-fill > .ibm-cell.ibm-edge-l > .S4yyl {
-  padding-left: var(--grid-padding);
-  margin-left: calc(-1 * var(--grid-padding));
-}
-.ibm-grid.ibm-fill > .ibm-cell.ibm-edge-r > .S4yyl {
-  border-right: 0;
-  padding-right: var(--grid-padding);
-  margin-right: calc(-1 * var(--grid-padding));
-}
-@media (max-width: 41.98rem) {
-  .ibm-grid.ibm-fill > .ibm-cell > .S4yyl {
+@media (min-width: 42rem) and (max-width: 81.98rem) {
+  .ibm-cell.ibm-s4 {
+    grid-column: 1 / span 2;
+  }
+  .ibm-grid > .ibm-cell.ibm-s4 > .S4yyl {
+    border-right: 0;
     padding-inline: var(--grid-padding);
     margin-inline: calc(-1 * var(--grid-padding));
-    border-right: 0;
+  }
+}
+@media (max-width: 41.98rem) {
+  .ibm-cell.ibm-s4 {
+    grid-column: auto;
   }
 }
 

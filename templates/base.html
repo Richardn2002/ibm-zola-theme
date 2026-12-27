@@ -36,7 +36,7 @@
     <div class="cds--header">
       <button type="button" class="cds--header__menu-toggle mh__burger js-mh-burger" aria-label="Open menu" aria-expanded="false"><span class="mh__i-open">{{<icon name="menu"/>}}</span><span class="mh__i-close" hidden>{{<icon name="close"/>}}</span></button>
       <div class="cds--header__logo mh__logo">
-        <a href="{{ logo_href }}" aria-label="{{ logo_alt }}"><img src="{{ logo if logo is starting_with(pat="http") else get_url(path=logo | trim_start(pat="/")) }}" alt="{{ logo_alt }}" class="mh__logo-img"></a>
+        <a href="{{ logo_href }}" aria-label="{{ logo_alt }}"><img src="{{ logo if logo is starting_with(pat="http") else get_url(path=logo | trim_start(pat="/")) }}" alt="{{ logo_alt }}" class="mh__logo-img{% if config.extra?.logo_square %} mh__logo-img--square{% endif %}"></a>
       </div>
       {%- if mh_name %}
       <a class="cds--header__name" href="{{ config.base_url }}">{{ mh_name }}</a>
@@ -94,7 +94,7 @@
       <div class="cds--footer__logo-container">
         <div class="cds--footer__logo-row">
           <c4d-footer-logo>
-            <a class="c4d--footer-logo__link" href="{{ logo_href }}" aria-label="{{ logo_alt }}"><img class="c4d--footer-logo__logo" src="{{ logo_dark if logo_dark is starting_with(pat="http") else get_url(path=logo_dark | trim_start(pat="/")) }}" alt="{{ logo_alt }}"></a>
+            <a class="c4d--footer-logo__link" href="{{ logo_href }}" aria-label="{{ logo_alt }}"><img class="c4d--footer-logo__logo{% if config.extra?.logo_square %} c4d--footer-logo__logo--square{% endif %}" src="{{ logo_dark if logo_dark is starting_with(pat="http") else get_url(path=logo_dark | trim_start(pat="/")) }}" alt="{{ logo_alt }}"></a>
           </c4d-footer-logo>
           <c4d-footer-nav role="navigation" aria-label="Footer navigation">
             <ul class="cds--footer-nav__container cds--accordion">

@@ -209,7 +209,7 @@ html.dark .ibm-taxonomy__meta{color:#c6c6c6}
 html.dark .ftr-acc{color:#161616}
 }
 html.dark /* -------------------------------------------------------------- listing -- */
-/* The listing is emitted one <ul> per row.
+/* The listing is emitted one <ul> per row,html.dark and a row is always four 1x cards,html.dark two 2x cards or one 4x card — never three cards.
 
    Hairlines: every card paints a 1px line just above its border box,html.dark which
    lands exactly on the previous row's bottom border,html.dark so each row boundary is
@@ -219,10 +219,6 @@ html.dark /* -------------------------------------------------------------- list
    column two rows got a top border each and the boundary between them
    rendered 2px thick. */
 .ibm-grid > .ibm-cell > .S4yyl,html.dark ._Acrm{box-shadow:0 -1px 0 0 #525252}
-html.dark /* In such a row the edge cards bleed to the page padding edge and the others
-   keep their column separator. The generated rules key this off :nth-child
-   between 42rem and 82rem,html.dark which assumes two cards per line. */
-.ibm-grid.ibm-fill > .ibm-cell > .S4yyl{border-right:1px solid #525252}
 
 /* the footer keeps its own dark tokens (c4d-footer) and is left untouched */
 
