@@ -1,17 +1,18 @@
-/* Hand-maintained fixes layered on top of the generated `site.css`.
- *
- * Kept in its own file so that `analysis/make-site-css.sh` can be re-run
- * (it only rewrites `site.css`) without losing them. Loaded after `site.css`
- * from `templates/base.html`.
+/* Theme layer
+ * ===========
+ * Hand-maintained styles that sit on top of the generated `site.css` (the
+ * purged IBM Research styles plus the theme glue). Kept in its own file so
+ * `analysis/make-site-css.sh` can rebuild `site.css` without losing them;
+ * `templates/base.html` loads this file after it.
  *
  * Principles: the layout is flat and geometric — hairlines are exactly 1px,
- * they run edge to edge, and nothing casts a shadow.
+ * they run from edge to edge, and nothing casts a shadow.
  */
 
-/* ---------------------------------------------------------------- masthead */
-/* One 1px hairline under the masthead: full viewport width and *inside* the
-   49px masthead box, so the 48px action buttons cannot paint over its right
-   end and the page content starts exactly below it. */
+/* ------------------------------------------------------------- masthead -- */
+/* One hairline under the masthead: full viewport width and inside the 49px
+   masthead box. The header's own bottom border was painted over by the 48px
+   action buttons, so it stopped before the search button. */
 .mh .cds--masthead__l0 .cds--header {
   border-block-end: 0;
   margin-block-end: 0;
@@ -20,8 +21,8 @@
   inset-block-end: 0;
 }
 
-/* The theme's masthead is a single 49px row on every breakpoint, so the
-   page offset must not grow on small screens (no gap under the top bar). */
+/* The masthead is a single 49px row on every breakpoint, so the page offset
+   must not grow on small screens. */
 .iBiIZ.Cu8Rf {
   padding-top: 3.0625rem;
 }
@@ -29,7 +30,18 @@
   scroll-padding-top: 3.0625rem;
 }
 
-/* ------------------------------------------------------------ search field */
+/* Dark-mode toggle: moon in light mode, sun in dark mode. */
+.js-dark-toggle .i-sun {
+  display: none;
+}
+html.dark .js-dark-toggle .i-moon {
+  display: none;
+}
+html.dark .js-dark-toggle .i-sun {
+  display: block;
+}
+
+/* --------------------------------------------------------- search field -- */
 /* Opening the masthead search hides the nav and lets the field take over the
    rest of the header (IBM behaviour): grey field, visible placeholder, 2px
    brand underline, close button at the right end. */
@@ -107,14 +119,94 @@
   fill: var(--cds-icon-secondary, #525252);
 }
 
-/* ------------------------------------------------------------------- flat */
-/* no shadows anywhere: the mobile table-of-contents select used one to
-   separate itself from the content scrolling underneath */
-.AuEJJ {
-  box-shadow: none;
+/* -------------------------------------------------------------- listing -- */
+/* The listing is emitted one <ul> per row.
+
+   Hairlines: every card paints a 1px line just above its border box, which
+   lands exactly on the previous row's bottom border, so each row boundary is
+   a single hairline and the first row of the listing gets its top line for
+   free. The generated stylesheet instead marks the "first row" with classes
+   that assume four columns — at two columns (42rem to 82rem) and at one
+   column two rows got a top border each and the boundary between them
+   rendered 2px thick. */
+.ibm-grid > .ibm-cell > .S4yyl,
+._Acrm {
+  box-shadow: 0 -1px 0 0 #4d5358;
+}
+.ibm-grid-top > .ibm-cell:first-child > .S4yyl,
+.ibm-grid-top > .ibm-cell.ibm-row-1 > .S4yyl {
+  border-top: 0;
 }
 
-/* ----------------------------------------------------------------- footer */
+/* Rows that do not fill the four columns share their width equally between
+   their cards instead of leaving the rest of the row empty. */
+.ibm-grid.ibm-fill {
+  display: flex;
+}
+.ibm-grid.ibm-fill > .ibm-cell {
+  flex: 1 1 0;
+  min-width: 0;
+}
+@media (max-width: 41.98rem) {
+  .ibm-grid.ibm-fill {
+    flex-direction: column;
+  }
+}
+
+/* In such a row the edge cards bleed to the page padding edge and the others
+   keep their column separator. The generated rules key this off :nth-child
+   between 42rem and 82rem, which assumes two cards per line. */
+.ibm-grid.ibm-fill > .ibm-cell > .S4yyl {
+  padding-inline: 0;
+  margin-inline: 0;
+  border-right: 1px solid #4d5358;
+}
+.ibm-grid.ibm-fill > .ibm-cell.ibm-edge-l > .S4yyl {
+  padding-left: var(--grid-padding);
+  margin-left: calc(-1 * var(--grid-padding));
+}
+.ibm-grid.ibm-fill > .ibm-cell.ibm-edge-r > .S4yyl {
+  border-right: 0;
+  padding-right: var(--grid-padding);
+  margin-right: calc(-1 * var(--grid-padding));
+}
+@media (max-width: 41.98rem) {
+  .ibm-grid.ibm-fill > .ibm-cell > .S4yyl {
+    padding-inline: var(--grid-padding);
+    margin-inline: calc(-1 * var(--grid-padding));
+    border-right: 0;
+  }
+}
+
+/* From 99rem the page is centred and the hairlines run on to the viewport
+   edges. Keep the top-line extension outside the card, so it does not double
+   the card's own line. */
+@media (min-width: 99rem) {
+  .ibm-grid-top > .ibm-row-1.ibm-edge-l > .S4yyl::after {
+    right: auto;
+    width: calc(50vw - 49.5rem);
+  }
+  .ibm-grid-top > .ibm-row-1.ibm-edge-r > .S4yyl::after {
+    left: auto;
+    width: calc(50vw - 49.5rem);
+  }
+}
+
+/* --------------------------------------------------------- article body -- */
+/* Markdown separators run from the sidebar divider to the right page edge. */
+@media (min-width: 66rem) {
+  .j2gt1 hr {
+    margin-left: calc(-1 * var(--grid-gap));
+    width: calc(100% + 5 * var(--grid-column) + 6 * var(--grid-gap) + var(--grid-padding));
+  }
+}
+@media (min-width: 99rem) {
+  .j2gt1 hr {
+    width: calc(100% + 5 * var(--grid-column) + 6 * var(--grid-gap) + var(--grid-padding) + var(--grid-margin));
+  }
+}
+
+/* --------------------------------------------------------------- footer -- */
 /* The "open" rules for the footer link groups in site.css are :host() rules
    meant for the shadow-DOM footer component; in the flattened markup they
    never match, so the link lists stayed `display: none`. */
@@ -129,4 +221,11 @@ c4d-footer-nav-group[open] > .cds--accordion__wrapper {
   c4d-footer-nav-group[open] > .cds--accordion__wrapper {
     padding-block: 0.5rem 1.5rem;
   }
+}
+
+/* ----------------------------------------------------------------- flat -- */
+/* No shadows: the mobile table-of-contents select used one to separate itself
+   from the content scrolling underneath. */
+.AuEJJ {
+  box-shadow: none;
 }

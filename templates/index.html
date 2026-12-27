@@ -67,96 +67,46 @@
   </div>
 
   <div class="_44oV0">
-    {#- Segment the remaining entries: consecutive size 1/2 entries are grouped into
-        full-width 4-column grids; a size-4 entry with a cover image becomes a
-        full-bleed split card. Segments are rendered in list order. -#}
-    {%- set rest = pages[1:] %}
-    {%- set_global g_segs = "" %}
-    {%- set_global g_col = 1 %}
-    {%- set_global g_row = 1 %}
-    {%- set_global g_open = false %}
-    {%- for p in rest %}
-      {%- set size = p.extra?.size | default(value=1) %}
-      {%- if size == 4 and p.extra?.cover %}
-        {%- set_global g_open = false %}
-        {%- set_global g_segs = g_segs ~ "s" ~ loop.index0 ~ ";" %}
-      {%- else %}
-        {%- if size > 2 %}{%- set size = 2 %}{% endif %}
-        {%- if not g_open %}
-          {%- set_global g_segs = g_segs ~ "g;" %}
-          {%- set_global g_open = true %}
-          {%- set_global g_col = 1 %}
-          {%- set_global g_row = 1 %}
-        {%- endif %}
-        {%- if g_col + size - 1 > 4 %}
-          {%- set_global g_col = 1 %}
-          {%- set_global g_row = g_row + 1 %}
-        {%- endif %}
-        {%- set edge_l = "0" %}
-        {%- if g_col == 1 %}{%- set edge_l = "1" %}{%- endif %}
-        {%- set edge_r = "0" %}
-        {%- if g_col + size - 1 == 4 %}{%- set edge_r = "1" %}{%- endif %}
-        {%- set row1 = "0" %}
-        {%- if g_row == 1 %}{%- set row1 = "1" %}{%- endif %}
-        {%- set_global g_segs = g_segs ~ loop.index0 ~ ":" ~ size ~ ":" ~ edge_l ~ ":" ~ edge_r ~ ":" ~ row1 ~ ";" %}
-        {%- set_global g_col = g_col + size %}
-        {%- if g_col > 4 %}
-          {%- set_global g_col = 1 %}
-          {%- set_global g_row = g_row + 1 %}
-        {%- endif %}
-      {%- endif %}
-    {%- endfor %}
+    {#- Plan the listing, then render it.
+        The entries after the hero are packed into rows of four grid columns:
+        an entry asks for one or two columns (`size`), a size-4 entry with a
+        cover is a full-width card of its own. The plan is a list of tokens
+          S<idx>                    a full-width split card
+          R<cols>|<idx>.<size>,...  a row and the columns it fills
+        and `listing_row` deals with rows that do not fill all four. -#}
+    {%- set rest = pages[1:] -%}
+    {%- set_global plan = "" -%}
+    {%- set_global row = "" -%}
+    {%- set_global row_cols = 0 -%}
+    {%- for p in rest -%}
+      {%- set_global size = p.extra?.size | default(value=1) -%}
+      {%- set_global split = size >= 4 and p.extra?.cover -%}
+      {%- if size > 2 and not split -%}{%- set_global size = 2 -%}{%- endif -%}
+      {#- close the current row when this entry cannot continue it -#}
+      {%- if row != "" and (split or row_cols + size > 4) -%}
+        {%- set_global plan = plan ~ "R" ~ row_cols ~ "|" ~ row ~ ";" -%}
+        {%- set_global row = "" -%}
+        {%- set_global row_cols = 0 -%}
+      {%- endif -%}
+      {%- if split -%}
+        {%- set_global plan = plan ~ "S" ~ loop.index0 ~ ";" -%}
+      {%- else -%}
+        {%- set_global row = row ~ loop.index0 ~ "." ~ size ~ "," -%}
+        {%- set_global row_cols = row_cols + size -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if row != "" -%}
+      {%- set_global plan = plan ~ "R" ~ row_cols ~ "|" ~ row ~ ";" -%}
+    {%- endif -%}
 
-    {%- set_global r_open = false %}
-    {%- set_global r_seen = false %}
-    {%- for seg in g_segs | trim | split(pat=";") %}
-      {%- if seg == "" %}{% continue %}{% endif %}
-      {%- if seg is starting_with(pat="s") %}
-        {%- if r_open %}
-    </ul>
-          {%- set_global r_open = false %}
-        {%- endif %}
-        {%- set pidx = seg | trim_start(pat="s") | int %}
-        {%- set p = rest[pidx] %}
-      <article class="_Acrm lXICR ykoIZ yLUcM" data-testid="blog-post-card">
-        <h2 class="_7nzNH CzwQc"><a class="sUX_6 mcJsq" href="{{ p.permalink }}"><span class="Ra_jv">{{ p.title }}</span>{{<icon name="arrow-right" cls="IiMwE"/>}}</a></h2>
-        {%- if p.extra?.cover %}{{<coverimg src={p.permalink | replace(from=config.base_url, to="") ~ p.extra.cover} alt={p.extra?.cover_alt | default(value="")} cls="_2tDjF"/>}}{% endif %}
-        {%- set_global p_cat = p.extra?.category | default(value="") -%}
-        {%- if not p_cat and p.taxonomies?.categories -%}{%- set_global p_cat = p.taxonomies.categories | first -%}{%- endif -%}
-        {{<catlabel cat={p_cat} icons={config.extra?.category_icons} cls="IDfRh"/>}}
-        <div class="DcALO IGF5a">
-          {{<byline authors={p.extra?.authors} date={p.date} hide_cls="_4yqMO"/>}}
-        </div>
-        {{<card_tags tags={p.taxonomies.tags or p.extra?.tags or []} ul_cls="vzVBj"/>}}
-      </article>
-        {%- set_global r_seen = true %}
-      {%- elif seg == "g" %}
-    <ul class="_4tceh ibm-grid{% if not r_seen %} ibm-grid-top{% endif %}">
-        {%- set_global r_open = true %}
-        {%- set_global r_seen = true %}
-      {%- else %}
-        {%- set parts = seg | split(pat=":") %}
-        {%- set ci = parts[0] | int %}
-        {%- set p = rest[ci] %}
-        {%- set size = parts[1] | int %}
-      <li class="_l1Ep ibm-cell ibm-s{{ size }}{% if parts[2] == "1" %} ibm-edge-l{% endif %}{% if parts[3] == "1" %} ibm-edge-r{% endif %}{% if parts[4] == "1" %} ibm-row-1{% endif %}">
-        <article class="S4yyl lXICR yLUcM" data-testid="blog-post-card">
-          <h2 class="_7nzNH"><a class="sUX_6{% if size == 2 %} uvsby XXLRS{% endif %}" href="{{ p.permalink }}"><span class="Ra_jv">{{ p.title }}</span>{{<icon name="arrow-right" cls="IiMwE"/>}}</a></h2>
-          {%- if size == 1 and p.extra?.cover %}{{<coverimg src={p.permalink | replace(from=config.base_url, to="") ~ p.extra.cover} alt={p.extra?.cover_alt | default(value="")}/>}}{% endif %}
-          {%- set_global p_cat = p.extra?.category | default(value="") -%}
-          {%- if not p_cat and p.taxonomies?.categories -%}{%- set_global p_cat = p.taxonomies.categories | first -%}{%- endif -%}
-          {{<catlabel cat={p_cat} icons={config.extra?.category_icons}/>}}
-          <div class="DcALO">
-            {{<byline authors={p.extra?.authors} date={p.date}/>}}
-          </div>
-          {{<card_tags tags={p.taxonomies.tags or p.extra?.tags or []} />}}
-        </article>
-      </li>
-      {%- endif %}
-    {%- endfor %}
-    {%- if r_open %}
-    </ul>
-    {%- endif %}
+    {%- for token in plan | trim(pat=";") | split(pat=";") -%}
+      {%- if token is starting_with(pat="S") -%}
+        {{<listing_split p={rest[token | trim_start(pat="S") | int]} base_url={config.base_url} icons={config.extra?.category_icons}/>}}
+      {%- elif token is starting_with(pat="R") -%}
+        {%- set body = token | trim_start(pat="R") | split(pat="|") -%}
+        {{<listing_row items={body[1]} cols={body[0]} pages={rest} base_url={config.base_url} icons={config.extra?.category_icons}/>}}
+      {%- endif -%}
+    {%- endfor -%}
   </div>
 
   {%- if paginator.number_pagers > 1 %}

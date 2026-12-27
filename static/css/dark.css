@@ -116,11 +116,6 @@ html.dark .cds--btn--secondary:hover {
   color: #161616;
 }
 
-/* dark toggle: show the sun while dark */
-html.dark .js-dark-toggle .i-moon { display: none; }
-html.dark .js-dark-toggle .i-sun { display: block; }
-.js-dark-toggle .i-sun { display: none; }
-
 html.dark .cds--masthead__l0{--cds-background:#161616;--cds-border-interactive:#78a9ff;--cds-border-inverse:#525252;--cds-border-subtle-00:#393939;--cds-border-subtle-02:#393939;--cds-chat-bubble-border:#393939;--cds-chat-button-text-hover:#a6c8ff;--cds-chat-button-text-selected:#c6c6c6;--cds-chat-header-background:#161616;--cds-chat-prompt-background:#161616;--cds-chat-shell-background:#161616;--cds-field-01:#262626;--cds-field-02:#161616;--cds-field-03:#262626;--cds-field-hover-01:#353535;--cds-field-hover-02:#353535;--cds-field-hover-03:#353535;--cds-focus:#78a9ff;--cds-focus-inset:#161616;--cds-focus-inverse:#161616;--cds-icon-interactive:#78a9ff;--cds-icon-inverse:#161616;--cds-icon-on-color:#161616;--cds-icon-primary:#f4f4f4;--cds-icon-secondary:#c6c6c6;--cds-interactive:#78a9ff;--cds-layer-01:#262626;--cds-layer-02:#161616;--cds-layer-03:#262626;--cds-layer-accent-01:#393939;--cds-layer-accent-02:#393939;--cds-layer-accent-03:#393939;--cds-layer-active-01:#525252;--cds-layer-active-02:#525252;--cds-layer-active-03:#525252;--cds-layer-hover-01:#353535;--cds-layer-hover-02:#353535;--cds-layer-hover-03:#353535;--cds-layer-selected-01:#393939;--cds-layer-selected-02:#393939;--cds-layer-selected-03:#393939;--cds-layer-selected-inverse:#262626;--cds-link-inverse-active:#161616;--cds-link-primary:#78a9ff;--cds-link-primary-hover:#a6c8ff;--cds-link-secondary:#a6c8ff;--cds-skeleton-background:#353535;--cds-support-info:#a6c8ff;--cds-text-helper:#a8a8a8;--cds-text-inverse:#161616;--cds-text-on-color:#161616;--cds-text-primary:#f4f4f4;--cds-text-secondary:#c6c6c6;--cds-button-secondary:#f4f4f4;--cds-button-secondary-active:#a8a8a8;--cds-button-secondary-hover:#c6c6c6;--cds-tag-background-blue:#0043ce;--cds-tag-background-gray:#393939;--cds-tag-background-cool-gray:#393939}
 html.dark .cds--tag--green-10{background-color:#044317;color:#a7f0ba}
 html.dark .cds--tag--green-10.cds--tag--operational{border:1px solid #044317}
@@ -213,6 +208,21 @@ html.dark .ibm-taxonomy__meta{color:#c6c6c6}
 @media(max-width:41.98rem){
 html.dark .ftr-acc{color:#161616}
 }
+html.dark /* -------------------------------------------------------------- listing -- */
+/* The listing is emitted one <ul> per row.
+
+   Hairlines: every card paints a 1px line just above its border box,html.dark which
+   lands exactly on the previous row's bottom border,html.dark so each row boundary is
+   a single hairline and the first row of the listing gets its top line for
+   free. The generated stylesheet instead marks the "first row" with classes
+   that assume four columns — at two columns (42rem to 82rem) and at one
+   column two rows got a top border each and the boundary between them
+   rendered 2px thick. */
+.ibm-grid > .ibm-cell > .S4yyl,html.dark ._Acrm{box-shadow:0 -1px 0 0 #525252}
+html.dark /* In such a row the edge cards bleed to the page padding edge and the others
+   keep their column separator. The generated rules key this off :nth-child
+   between 42rem and 82rem,html.dark which assumes two cards per line. */
+.ibm-grid.ibm-fill > .ibm-cell > .S4yyl{border-right:1px solid #525252}
 
 /* the footer keeps its own dark tokens (c4d-footer) and is left untouched */
 

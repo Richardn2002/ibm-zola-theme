@@ -182,11 +182,6 @@ html.dark .cds--btn--secondary:focus,
 html.dark .cds--btn--secondary:hover {{
   color: #161616;
 }}
-
-/* dark toggle: show the sun while dark */
-html.dark .js-dark-toggle .i-moon {{ display: none; }}
-html.dark .js-dark-toggle .i-sun {{ display: block; }}
-.js-dark-toggle .i-sun {{ display: none; }}
 """
 
 FOOTER_NOTE = """
@@ -280,6 +275,8 @@ def scope(selector: str) -> str | None:
     """Prefix a selector with `html.dark`, or return None to skip it."""
     if ":host(" in selector or selector.startswith("@"):
         return None
+    if selector.startswith("html.dark"):
+        return None  # already dark-scoped (rules in the theme layer)
     if "footer" in selector:
         return None
     if selector in (":root", "html"):
