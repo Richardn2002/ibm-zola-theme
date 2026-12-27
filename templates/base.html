@@ -8,6 +8,19 @@
 <link rel="icon" type="image/svg+xml" href="{{ config.extra?.logo | default(value="/img/logo.svg") | safe }}" sizes="any">
 <link rel="stylesheet" href="{{ get_url(path="css/site.css") }}">
 <link rel="stylesheet" href="{{ get_url(path="css/overrides.css") }}">
+<link rel="stylesheet" href="{{ get_url(path="css/dark.css") }}">
+{#- apply the stored / system theme before first paint (no flash) -#}
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("theme");
+    if (t !== "dark" && t !== "light") {
+      t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    if (t === "dark") document.documentElement.classList.add("dark");
+  } catch (e) {}
+})();
+</script>
 {%- block head %}{% endblock head %}
 </head>
 <body>
@@ -53,7 +66,7 @@
           <button type="button" class="cds--header__action mh__action js-mh-search-open" aria-label="Open search field" aria-expanded="false">{{<icon name="search"/>}}</button>
         </div>
         <div class="c4d-ce--header__global__container">
-          <button type="button" class="cds--header__action js-dark-toggle" aria-label="Switch dark mode" title="Switch dark mode" aria-pressed="false">{{<icon name="moon"/>}}</button>
+          <button type="button" class="cds--header__action js-dark-toggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">{{<icon name="moon" cls="i-moon"/>}}{{<icon name="sun" cls="i-sun"/>}}</button>
         </div>
         {#- Search field: takes over the nav area while open (see css/overrides.css) -#}
         <div class="mh__search-overlay" role="search" aria-hidden="true">
@@ -108,5 +121,6 @@
   </section>
 </c4d-footer>
 <script src="{{ get_url(path="js/site.js") }}" defer></script>
+<script src="{{ get_url(path="js/dark.js") }}" defer></script>
 </body>
 </html>
