@@ -167,7 +167,7 @@
       {%- for i in range(end=plast) %}
         {%- set pnum = i + 1 %}
         {%- if pnum == 1 or pnum == plast or (pnum >= pcur - 1 and pnum <= pcur + 1) %}
-      <li><a class="rd4iw" href="{{ paginator.base_url }}{% if pnum > 1 %}{{ paginator.paginate_path | default(value="page") }}/{{ pnum }}/{% endif %}" {% if pnum == pcur %}aria-current="location"{% endif %}>{{ pnum }}</a></li>
+      <li><a class="rd4iw" href="{% if pnum == 1 %}{{ paginator.first }}{% else %}{{ paginator.base_url }}{{ pnum }}/{% endif %}" {% if pnum == pcur %}aria-current="location"{% endif %}>{{ pnum }}</a></li>
           {%- if pnum == 1 and pcur > 3 %}<li><div class="t4YZj">...</div></li>{% endif %}
           {%- if pnum == pcur and pcur + 1 < plast - 1 %}<li><div class="t4YZj">...</div></li>{% endif %}
         {%- endif %}
