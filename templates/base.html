@@ -5,6 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page and page.title %}{{ page.title }} - {% elif section and section.title %}{{ section.title }} - {% endif %}{{ config.title }}</title>
 {%- if config.description %}<meta name="description" content="{{ config.description }}">{% endif %}
+{#- Open Graph: what a chat client shows when a link to this page is pasted.
+    A page gets its own title, link and cover; a section or the home page falls
+    back to the site. -#}
+{%- set og_type = "website" -%}
+{%- set og_title = config.title -%}
+{%- set og_url = config.base_url -%}
+{%- set og_image = "" -%}
+{%- set og_desc = "" -%}
+{%- if page -%}
+  {%- set_global og_type = "article" -%}
+  {%- if page.title -%}{%- set_global og_title = page.title -%}{%- endif -%}
+  {%- if page.permalink -%}{%- set_global og_url = page.permalink -%}{%- endif -%}
+  {#- a page without a cover has no image to advertise -#}
+  {%- set cover = page.extra?.cover -%}
+  {%- if cover -%}
+    {%- if cover is starting_with(pat="http") -%}
+      {%- set_global og_image = cover -%}
+    {%- elif cover is starting_with(pat="/") -%}
+      {%- set_global og_image = config.base_url | trim_end(pat="/") ~ cover -%}
+    {%- else -%}
+      {%- set_global og_image = page.permalink ~ cover -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if page.description -%}{%- set_global og_desc = page.description -%}
+  {%- elif page.summary -%}{%- set_global og_desc = page.summary | striptags -%}
+  {%- else -%}{%- set_global og_desc = page.content | striptags -%}
+  {%- endif -%}
+{%- elif section -%}
+  {%- if section.title -%}{%- set_global og_title = section.title -%}{%- endif -%}
+  {%- if section.permalink -%}{%- set_global og_url = section.permalink -%}{%- endif -%}
+  {%- if section.description -%}{%- set_global og_desc = section.description -%}
+  {%- elif section.content -%}{%- set_global og_desc = section.content | striptags -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if not og_desc -%}{%- set_global og_desc = config.description | default(value="") -%}{%- endif -%}
+{#- one line, without markup, and not too long -#}
+{%- set_global og_desc = og_desc | replace(from="\n", to=" ") | replace(from="  ", to=" ") | trim | truncate(length=200) -%}
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:title" content="{{ og_title }}">
+{%- if og_desc %}
+<meta property="og:description" content="{{ og_desc }}">
+{%- endif %}
+<meta property="og:url" content="{{ og_url }}">
+{%- if og_image %}
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:alt" content="{{ page.extra?.cover_alt | default(value=og_title) }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- else %}
+<meta name="twitter:card" content="summary">
+{%- endif %}
+{%- if page and page.date %}
+<meta property="article:published_time" content="{{ page.date | date(format="%Y-%m-%dT%H:%M:%SZ") }}">
+{%- endif %}
 <link rel="icon" type="image/svg+xml" href="{{ config.extra?.logo | default(value="/img/logo.svg") | safe }}" sizes="any">
 <link rel="stylesheet" href="{{ get_url(path="css/site.css") }}">
 <link rel="stylesheet" href="{{ get_url(path="css/overrides.css") }}">
