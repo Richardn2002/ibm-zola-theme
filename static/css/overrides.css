@@ -249,3 +249,27 @@ c4d-footer-nav-group[open] > .cds--accordion__wrapper {
 .AuEJJ {
   box-shadow: none;
 }
+
+/* ---------------------------------------------------------- soft breaks -- */
+/* A newline in the markdown is a line break, the way it reads in the source.
+   The renderer treats one newline as a soft break and joins the lines, which
+   loses the breaks a post is written with; `pre-line` breaks at newlines and
+   still collapses runs of spaces. A blank line is unaffected: it is a separate
+   paragraph already.
+
+   Only elements that hold text are listed. Zola writes a newline between block
+   elements, so a container (or a blockquote) would turn that into an empty
+   line; code blocks keep their own `white-space: pre`. */
+.j2gt1 p,
+.j2gt1 li,
+.j2gt1 figcaption,
+.j2gt1 td,
+.j2gt1 th,
+.j2gt1 h1,
+.j2gt1 h2,
+.j2gt1 h3,
+.j2gt1 h4,
+.j2gt1 h5,
+.j2gt1 h6 {
+  white-space: pre-line;
+}
