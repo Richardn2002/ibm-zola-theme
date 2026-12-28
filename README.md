@@ -146,8 +146,9 @@ Rows:
 - `size = 4` → a row of its own: a full-width split card when the entry has a
   cover, a full-width text card otherwise
 - every other entry is packed into rows of four 1x cards, two 2x cards (bigger
-  title) or one 4x card, so a row is never left partly empty and never holds
-  three cards; a card shows its cover whenever it has one
+  title, cover cropped to 21:9) or one 4x card, so a row is never left partly
+  empty and never holds three cards; a card shows its cover whenever it has
+  one
 
 Cards are linked to the post page; tags link to `/tags/<slug>/`.
 

@@ -148,6 +148,12 @@ html.dark .js-dark-toggle .i-sun {
   border-top: 0;
 }
 
+/* A 2x card crops its cover wider, so a two-card row stays about as tall as
+   a four-card row. */
+.ibm-cover--wide {
+  aspect-ratio: 21 / 9;
+}
+
 /* The 4x piece: it spans the whole row, so at two columns it needs the same
    full-width treatment the generated stylesheet gives 2x pieces. */
 @media (min-width: 82rem) {
