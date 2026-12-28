@@ -2,7 +2,7 @@
 {% block content %}
 <main class="iBiIZ" id="main-content">
   <div class="ibm-taxonomy">
-    <h1 class="ibm-taxonomy__title">{% if taxonomy and taxonomy.name == "categories" %}{{ config.extra?.categories_label | default(value="Categories") }}{% else %}{{ config.extra?.tags_label | default(value="Tags") }}{% endif %}</h1>
+    <h1 class="ibm-taxonomy__title ibm-page-title">{% if taxonomy and taxonomy.name == "categories" %}{{ config.extra?.categories_label | default(value="Categories") }}{% else %}{{ config.extra?.tags_label | default(value="Tags") }}{% endif %}</h1>
     <ul class="erAjw" style="margin:0;padding:0;list-style:none;flex-wrap:wrap;display:flex;gap:.5rem;flex-direction:column;align-items:flex-start">
       {%- for term in terms %}
       <li class="tAqXo SltpH rQp5_ XB7Ya uC739"><a class="cds--tag cds--tag--operational qvDkO JPTsZ cds--tag--green" href="{{ term.permalink }}"><span title="{{ term.name }}"><span title="{{ term.name }}" class="cds--tag__label">{{ term.name }} ({{ term.pages | length }})</span></span></a></li>

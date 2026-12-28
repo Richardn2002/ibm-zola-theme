@@ -2,7 +2,7 @@
 {% block content %}
 <main class="iBiIZ" id="main-content">
   <div class="ibm-taxonomy">
-    <h1 class="ibm-taxonomy__title">{{ term.name }}</h1>
+    <h1 class="ibm-taxonomy__title ibm-page-title">{{ term.name }}</h1>
     <ul class="ibm-taxonomy__list">
       {%- for p in term.pages %}
       <li><a class="ibm-taxonomy__link" href="{{ p.permalink }}">{{ p.title }}</a> <span class="ibm-taxonomy__meta">{{ p.date | date(format="%e %b %Y") | trim }}</span></li>

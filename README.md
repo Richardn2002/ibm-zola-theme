@@ -145,10 +145,10 @@ Rows:
 - the first entry of a page is always shown as the featured hero card
 - `size = 4` → a row of its own: a full-width split card when the entry has a
   cover, a full-width text card otherwise
-- every other entry is packed into rows of four 1x cards, two 2x cards (bigger
-  title, cover cropped to 21:9) or one 4x card, so a row is never left partly
-  empty and never holds three cards; a card shows its cover whenever it has
-  one
+- every other entry is packed into rows of four 1x cards, two 2x cards (cover
+  cropped to 21:9) or one 4x card, so a row is never left partly empty and
+  never holds three cards; a card shows its cover whenever it has one, and
+  every card in the grid uses the same type scale
 
 Cards are linked to the post page; tags link to `/tags/<slug>/`.
 

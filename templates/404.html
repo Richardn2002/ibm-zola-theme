@@ -2,7 +2,7 @@
 {% block content %}
 <main class="iBiIZ" id="main-content">
   <div class="ibm-404">
-    <h1 class="ibm-404__title">404</h1>
+    <h1 class="ibm-404__title ibm-page-title">404</h1>
     <p class="ibm-404__text">{{ config.extra?.not_found_text | default(value="Page not found") }}</p>
     <a class="cds--link" href="{{ config.base_url }}">{{ config.extra?.back_home_text | default(value="Back to the blog") }}</a>
   </div>
