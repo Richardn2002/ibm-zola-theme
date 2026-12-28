@@ -177,7 +177,7 @@
   <li class="_l1Ep ibm-cell ibm-s{{ span }} ibm-row-1{% if loop.first %} ibm-edge-l{% endif %}{% if loop.last %} ibm-edge-r{% endif %}">
     <article class="S4yyl lXICR yLUcM" data-testid="blog-post-card">
       <h2 class="_7nzNH"><a class="sUX_6{% if span >= 2 %} uvsby XXLRS{% endif %}" href="{{ p.permalink }}"><span class="Ra_jv">{{ p.title }}</span>{{<icon name="arrow-right" cls="IiMwE"/>}}</a></h2>
-      {%- if span == 1 and p.extra?.cover %}{{<coverimg src={p.permalink | replace(from=base_url, to="") ~ p.extra.cover} alt={p.extra?.cover_alt | default(value="")}/>}}{% endif %}
+      {%- if p.extra?.cover %}{{<coverimg src={p.permalink | replace(from=base_url, to="") ~ p.extra.cover} alt={p.extra?.cover_alt | default(value="")}/>}}{% endif %}
       {%- set_global cat = p.extra?.category | default(value="") -%}
       {%- if not cat and p.taxonomies?.categories -%}{%- set_global cat = p.taxonomies.categories | first -%}{%- endif -%}
       {{<catlabel cat={cat} icons={icons}/>}}

@@ -22,8 +22,8 @@ SIL OFL licensed; icons are from the Carbon icon set, Apache-2.0).
   out in rows of four 1x cards, two 2x cards or one 4x card — never three
   cards, so every row is full. An entry with `size = 4` gets a row of its own
   (a full-bleed split card — text left, cover right — when it has a cover).
-  2x and 4x cards show no cover image (matching the reference). All cells in a
-  row have the same height.
+  Every card that has a cover shows it; all cells in a row have the same
+  height.
 - Pagination bar below the listing (12 posts per page default).
 - Black footer: your logo, then configurable link groups flowed into 3 columns.
 - `simple.html` works for both pages and sections; use it for an "About"
@@ -145,9 +145,9 @@ Rows:
 - the first entry of a page is always shown as the featured hero card
 - `size = 4` → a row of its own: a full-width split card when the entry has a
   cover, a full-width text card otherwise
-- every other entry is packed into rows of four 1x cards (16:9 cover and
-  metadata), two 2x cards (bigger title, no image) or one 4x card, so a row
-  is never left partly empty and never holds three cards
+- every other entry is packed into rows of four 1x cards, two 2x cards (bigger
+  title) or one 4x card, so a row is never left partly empty and never holds
+  three cards; a card shows its cover whenever it has one
 
 Cards are linked to the post page; tags link to `/tags/<slug>/`.
 
