@@ -84,6 +84,8 @@
 {%- set logo_alt = config.extra?.logo_alt | default(value=config.title) -%}
 {%- set mh_name = config.extra?.masthead_name | default(value=config.title) -%}
 {%- set cur = current_section | default(value="blog") -%}
+{#- Zola writes the search index as `search_index.<default_language>.json` -#}
+{%- set search_index_url = config.extra?.search_index | default(value=get_url(path="search_index." ~ (config.default_language | default(value="en")) ~ ".json")) -%}
 {%- set about_url = config.extra?.about_url | default(value="") -%}
 <header class="mh" id="mh">
   <div class="cds--masthead__l0">
@@ -122,13 +124,20 @@
         <div class="c4d-ce--header__global__container">
           <button type="button" class="cds--header__action js-dark-toggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">{{<icon name="moon" cls="i-moon"/>}}{{<icon name="sun" cls="i-sun"/>}}</button>
         </div>
-        {#- Search field: takes over the nav area while open (see css/overrides.css) -#}
-        <div class="mh__search-overlay" role="search" aria-hidden="true">
-          <input class="cds--header__search--input" type="text" placeholder="{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}" aria-label="{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}">
+        {#- Search field: takes over the nav area while open (see css/overrides.css).
+            The index is Zola's (`build_search_index` + `index_format = "fuse_json"`),
+            searched in the browser by js/site.js; nothing here talks to a server. -#}
+        <div class="mh__search-overlay" role="search" aria-hidden="true" data-search-index="{{ search_index_url }}" data-search-lib="{{ get_url(path="js/fuse.min.mjs") }}" data-search-result="{{ config.extra?.search_result_label | default(value="%d result") }}" data-search-results="{{ config.extra?.search_results_label | default(value="%d results") }}" data-search-no-results="{{ config.extra?.search_no_results_label | default(value="No results") }}" data-search-error="{{ config.extra?.search_error_label | default(value="Search is unavailable") }}">
+          <input class="cds--header__search--input" type="text" placeholder="{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}" aria-label="{{ config.extra?.search_placeholder | default(value="Search topics, titles and authors") }}" autocomplete="off" autocapitalize="off" spellcheck="false">
           <button type="button" class="cds--header__action js-mh-search-close" aria-label="Close search field">{{<icon name="close"/>}}</button>
         </div>
       </div>
     </div>
+  </div>
+  {#- Search results: a flat panel under the masthead, filled by js/site.js -#}
+  <div class="mh__results" id="mh-results" hidden>
+    <p class="mh__results-status" role="status"></p>
+    <ul class="mh__results-list"></ul>
   </div>
   <div class="mh__scrim" aria-hidden="true"></div>
   <nav class="mh__drawer" aria-label="Site navigation" aria-hidden="true">

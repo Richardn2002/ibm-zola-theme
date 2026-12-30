@@ -51,43 +51,23 @@
 {%- endif -%}
 {% endcomponent icon %}
 
-{# ------------------------------------------------------------- tag pills #}
-{% component pill(label: string, url: string, color: string) %}
-<a class="cds--tag cds--tag--operational qvDkO JPTsZ {{ color }}" href="{{ url }}"><span title="{{ label }}"><span title="{{ label }}" class="cds--tag__label" dir="auto">{{ label }}</span></span></a>
-{% endcomponent pill %}
+{# ------------------------------------------------------------ tag links #}
+{# A tag on this site is a link to a tag page. Carbon keeps its tag component
+   for in-page labelling and filtering and says not to use it as a link to
+   another page, so these are links: plain ones in the cards, and the "link
+   with arrow" variant in the sidebars. #}
+{% component taglink(label: string, url: string) %}
+<a class="ibm-taglink" href="{{ url }}">{{ label }}</a>
+{% endcomponent taglink %}
 
-{% component pill_li_sidebar(label: string, url: string, color: string) %}
-<li class="tAqXo SltpH rQp5_ XB7Ya uC739">{{<pill label={label} url={url} color={color}/>}}</li>
-{% endcomponent pill_li_sidebar %}
+{% component taglink_arrow(label: string, url: string) %}
+<a class="ibm-taglink ibm-taglink--arrow" href="{{ url }}">{{ label }}{{<icon name="arrow-right"/>}}</a>
+{% endcomponent taglink_arrow %}
 
-{% component pill_li_card(label: string, url: string, color: string) %}
-<li class="_1Xc4y _2L4ug RKLMK sacSN _75OjW">{{<pill label={label} url={url} color={color}/>}}</li>
-{% endcomponent pill_li_card %}
-
-{# A sidebar group: title + list of pills.
-   items: [{name, url}] #}
-{% component side_group(title: string, items, color: string) %}
-<section class="hgUy9 v7pWz _102e9">
-  <h2 class="eG9du">{{ title }}</h2>
-  <ul class="erAjw XsMPR VPCjD e90yg NZx5r RIahc">
-    {%- for item in items %}
-    {{<pill_li_sidebar label={item.name} url={item.url} color={color}/>}}
-    {%- endfor %}
-  </ul>
-</section>
-{% endcomponent side_group %}
-
-{# Homepage sidebar variant (extra breakpoint classes) #}
-{% component side_group_home(title: string, items, color: string) %}
-<section class="hgUy9 v7pWz N9Z8o">
-  <h2 class="eG9du">{{ title }}</h2>
-  <ul class="erAjw XsMPR VPCjD e90yg NZx5r RIahc">
-    {%- for item in items %}
-    {{<pill_li_sidebar label={item.name} url={item.url} color={color}/>}}
-    {%- endfor %}
-  </ul>
-</section>
-{% endcomponent side_group_home %}
+{# One row of a sidebar tag list (see `.ibm-taglist` in overrides.css). #}
+{% component tag_li_arrow(label: string, url: string) %}
+<li>{{<taglink_arrow label={label} url={url}/>}}</li>
+{% endcomponent tag_li_arrow %}
 
 {# Card metadata block: authors joined with ", " and " and " + date #}
 {% component byline(authors, date, hide_cls: string = "") %}
@@ -130,13 +110,13 @@
 <div class="_6OKcI {{ cls }}"><span class="ibm-img-wrap"><img src="{{ src }}" alt="{{ alt }}" {% if "H19Z4" not in cls %}loading="lazy"{% endif %} decoding="async"></span></div>
 {% endcomponent coverimg %}
 
-{# Card tag list (green pills) #}
+{# Card tag list: an inline run of tag links, one line high. #}
 {% component card_tags(tags, ul_cls: string = "") %}
 {%- if tags and tags | length > 0 %}
-<ul class="{{ ul_cls }} erAjw CbF1f rwskB Pjeam voCtV bC_Vu">
+<ul class="ibm-taglist ibm-taglist--inline {{ ul_cls }}">
   {%- for t in tags %}
   {%- set slug = t | slugify -%}
-  {{<pill_li_card label={t} url={"/tags/" ~ slug ~ "/"} color="cds--tag--green-10"/>}}
+  <li>{{<taglink label={t} url={"/tags/" ~ slug ~ "/"}/>}}</li>
   {%- endfor %}
 </ul>
 {%- endif %}

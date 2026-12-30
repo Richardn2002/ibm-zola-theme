@@ -24,23 +24,23 @@
             {%- endfor -%}
             <section class="hgUy9 v7pWz N9Z8o">
               <h2 class="eG9du">{{ config.extra?.categories_label | default(value="Categories") }}</h2>
-              <ul class="erAjw XsMPR VPCjD e90yg NZx5r RIahc">
+              <ul class="ibm-taglist">
                 {%- if cfg_cats | length > 0 %}
-                  {%- for item in cfg_cats %}{{<pill_li_sidebar label={item.name} url={item.url} color="cds--tag--outline"/>}}{% endfor %}
+                  {%- for item in cfg_cats %}{{<tag_li_arrow label={item.name} url={item.url}/>}}{% endfor %}
                 {%- elif has_cat_tax %}
                   {%- set cat_tax = get_taxonomy(kind="categories") -%}
-                  {%- for term in cat_tax.items %}{{<pill_li_sidebar label={term.name} url={term.permalink} color="cds--tag--outline"/>}}{% endfor %}
+                  {%- for term in cat_tax.items %}{{<tag_li_arrow label={term.name} url={term.permalink}/>}}{% endfor %}
                 {%- endif %}
               </ul>
             </section>
             <section class="hgUy9 v7pWz N9Z8o">
               <h2 class="eG9du">{{ config.extra?.tags_label | default(value="Tags") }}</h2>
-              <ul class="erAjw XsMPR VPCjD e90yg NZx5r RIahc">
+              <ul class="ibm-taglist">
                 {%- if cfg_tags | length > 0 %}
-                  {%- for item in cfg_tags %}{{<pill_li_sidebar label={item.name} url={item.url} color="cds--tag--green"/>}}{% endfor %}
+                  {%- for item in cfg_tags %}{{<tag_li_arrow label={item.name} url={item.url}/>}}{% endfor %}
                 {%- elif has_tag_tax %}
                   {%- set tag_tax = get_taxonomy(kind="tags") -%}
-                  {%- for term in tag_tax.items %}{{<pill_li_sidebar label={term.name} url={term.permalink} color="cds--tag--green"/>}}{% endfor %}
+                  {%- for term in tag_tax.items %}{{<tag_li_arrow label={term.name} url={term.permalink}/>}}{% endfor %}
                 {%- endif %}
               </ul>
             </section>

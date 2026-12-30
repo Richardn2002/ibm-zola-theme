@@ -87,26 +87,25 @@
       <div class="Kropc FOpJO sU9EM">
         <section class="hgUy9 v7pWz _102e9">
           <h2 class="eG9du">{{ page.extra?.tags_label | default(value="Tags") }}</h2>
-          <ul class="erAjw XsMPR VPCjD e90yg NZx5r RIahc">
+          <ul class="ibm-taglist">
             {%- for t in page.taxonomies?.tags | default(value=[]) %}
             {%- set slug = t | slugify -%}
-            {{<pill_li_sidebar label={t} url={
-                "/tags/" ~ slug ~ "/"} color="cds--tag--green-10"/>}}
+            {{<tag_li_arrow label={t} url={"/tags/" ~ slug ~ "/"}/>}}
             {%- endfor %}
             {%- for t in page.extra?.tags | default(value=[]) %}
-            {{<pill_li_sidebar label={t.name} url={t.url} color="cds--tag--green-10"/>}}
+            {{<tag_li_arrow label={t.name} url={t.url}/>}}
             {%- endfor %}
           </ul>
         </section>
         <section class="hgUy9 v7pWz _102e9">
           <h2 class="eG9du">{{ page.extra?.categories_label | default(value="Categories") }}</h2>
-          <ul class="erAjw XsMPR VPCjD e90yg NZx5r RIahc">
+          <ul class="ibm-taglist">
             {%- for c in page.taxonomies?.categories | default(value=[]) %}
             {%- set cslug = c | slugify -%}
-            {{<pill_li_sidebar label={c} url={"/categories/" ~ cslug ~ "/"} color="cds--tag--outline"/>}}
+            {{<tag_li_arrow label={c} url={"/categories/" ~ cslug ~ "/"}/>}}
             {%- endfor %}
             {%- for c in page.extra?.categories | default(value=[]) %}
-            {{<pill_li_sidebar label={c.name} url={c.url} color="cds--tag--outline"/>}}
+            {{<tag_li_arrow label={c.name} url={c.url}/>}}
             {%- endfor %}
           </ul>
         </section>
