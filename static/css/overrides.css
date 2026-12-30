@@ -128,6 +128,15 @@ html.dark .js-dark-toggle .i-sun {
   fill: var(--cds-icon-secondary, #525252);
 }
 
+/* The selected nav item's blue bar ends at the bottom of the 48px header box,
+   which leaves the masthead's own 1px hairline between it and the vertical
+   divider of the page below. Let the bar cover that hairline, so the two
+   meet. The header (z-index 8000) paints above the masthead's hairline
+   pseudo-element, so the extra pixel is not painted over. */
+.cds--header__nav a.cds--header__menu-item[data-selected="true"]::after {
+  inset-block-end: -1px;
+}
+
 /* ------------------------------------------------------- search results -- */
 /* The results drop from the masthead as a flat panel: same grey as the
    search field, one hairline under it and one between the rows, no shadow.
@@ -236,7 +245,6 @@ html.dark .js-dark-toggle .i-sun {
 }
 .ibm-taglink:hover {
   color: var(--cds-link-primary-hover, #0043ce);
-  text-decoration: underline;
 }
 .ibm-taglink:focus {
   outline: 2px solid var(--cds-focus, #0f62fe);
@@ -260,8 +268,12 @@ html.dark .js-dark-toggle .i-sun {
 }
 
 /* The cards keep one line of tags, the way the pills they replace were
-   clipped to one line. */
+   clipped to one line. The card title's link stretches a transparent
+   pseudo-element over the whole card so that a click anywhere opens the post;
+   the tag list sits above it (as the pills did) so the tags stay clickable. */
 .ibm-taglist--inline {
+  position: relative;
+  z-index: 2;
   flex-direction: row;
   flex-wrap: nowrap;
   align-items: baseline;

@@ -83,10 +83,24 @@
 {%- set logo_href = config.extra?.logo_href | default(value="/") -%}
 {%- set logo_alt = config.extra?.logo_alt | default(value=config.title) -%}
 {%- set mh_name = config.extra?.masthead_name | default(value=config.title) -%}
-{%- set cur = current_section | default(value="blog") -%}
+{%- set about_url = config.extra?.about_url | default(value="") -%}
 {#- Zola writes the search index as `search_index.<default_language>.json` -#}
 {%- set search_index_url = config.extra?.search_index | default(value=get_url(path="search_index." ~ (config.default_language | default(value="en")) ~ ".json")) -%}
-{%- set about_url = config.extra?.about_url | default(value="") -%}
+{#- Which nav item is current: the About link when the page sits under it,
+    the Blog link otherwise. `current_section` is not set on a section's own
+    index page (the About page is one), so the permalink decides. -#}
+{%- set cur_permalink = "" -%}
+{%- if page and page.permalink -%}{%- set_global cur_permalink = page.permalink -%}
+{%- elif section and section.permalink -%}{%- set_global cur_permalink = section.permalink -%}
+{%- endif -%}
+{%- set_global is_about = false -%}
+{%- if about_url -%}
+  {%- if about_url is starting_with(pat="http") -%}
+    {%- set_global is_about = cur_permalink is starting_with(pat=about_url) -%}
+  {%- else -%}
+    {%- set_global is_about = cur_permalink is starting_with(pat=get_url(path=about_url | trim_start(pat="/"))) -%}
+  {%- endif -%}
+{%- endif -%}
 <header class="mh" id="mh">
   <div class="cds--masthead__l0">
     <div class="cds--header">
@@ -105,11 +119,11 @@
                 <div class="cds--sub-content-left"></div>
                 <div class="cds--header__menu-bar">
                   <div class="mh__nav-item">
-                    <a class="cds--header__menu-item" href="{{ config.base_url }}" {% if cur == "blog" %}data-selected="true"{% endif %}><span class="cds--text-truncate--end">{{ config.extra?.blog_label | default(value="Blog") }}</span></a>
+                    <a class="cds--header__menu-item" href="{{ config.base_url }}" {% if not is_about %}data-selected="true"{% endif %}><span class="cds--text-truncate--end">{{ config.extra?.blog_label | default(value="Blog") }}</span></a>
                   </div>
                   {%- if about_url %}
                   <div class="mh__nav-item">
-                    <a class="cds--header__menu-item" href="{{ about_url }}" {% if cur == "about" %}data-selected="true"{% endif %}><span class="cds--text-truncate--end">{{ config.extra?.about_label | default(value="About") }}</span></a>
+                    <a class="cds--header__menu-item" href="{{ about_url }}" {% if is_about %}data-selected="true"{% endif %}><span class="cds--text-truncate--end">{{ config.extra?.about_label | default(value="About") }}</span></a>
                   </div>
                   {%- endif %}
                 </div>
@@ -143,9 +157,9 @@
   <nav class="mh__drawer" aria-label="Site navigation" aria-hidden="true">
     <ul>
       {%- if mh_name %}<li class="mh__drawer-head"><a href="{{ config.base_url }}">{{ mh_name }}</a></li>{% endif %}
-      <li><a href="{{ config.base_url }}" {% if cur == "blog" %}aria-current="page"{% endif %}>{{ config.extra?.blog_label | default(value="Blog") }}</a></li>
+      <li><a href="{{ config.base_url }}" {% if not is_about %}aria-current="page"{% endif %}>{{ config.extra?.blog_label | default(value="Blog") }}</a></li>
       {%- if about_url %}
-      <li><a href="{{ about_url }}" {% if cur == "about" %}aria-current="page"{% endif %}>{{ config.extra?.about_label | default(value="About") }}</a></li>
+      <li><a href="{{ about_url }}" {% if is_about %}aria-current="page"{% endif %}>{{ config.extra?.about_label | default(value="About") }}</a></li>
       {%- endif %}
     </ul>
   </nav>
