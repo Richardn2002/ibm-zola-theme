@@ -64,6 +64,9 @@ index_format = "fuse_json"             # fuse.js, matched character by character
 include_title = true
 include_content = true
 
+[slugify]
+taxonomies = "safe"                    # optional: keep non-ASCII tag names in the URLs
+
 
 [extra]
 site_name = "Research Blog"       # text in the left sidebar top slot
@@ -84,6 +87,9 @@ search_results_label = "%d results"
 search_no_results_label = "No results"
 search_error_label = "Search is unavailable"
 search_index = "/search_index.en.json" # only if you rename Zola's index file
+
+# Tag URLs come from Zola (`get_taxonomy_url`), so they follow `[slugify]`:
+# with `taxonomies = "safe"` a tag such as 动漫 is served at /tags/动漫/.
 
 # Homepage sidebar lists (optional)
 # If omitted (or empty), the lists are derived from the `categories` and

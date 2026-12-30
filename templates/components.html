@@ -110,13 +110,19 @@
 <div class="_6OKcI {{ cls }}"><span class="ibm-img-wrap"><img src="{{ src }}" alt="{{ alt }}" {% if "H19Z4" not in cls %}loading="lazy"{% endif %} decoding="async"></span></div>
 {% endcomponent coverimg %}
 
-{# Card tag list: an inline run of tag links, one line high. #}
+{# Card tag list: an inline run of tag links, one line high.
+   A string is a taxonomy term: its URL comes from Zola, so it follows the
+   site's `[slugify]` settings (a site can keep non-ASCII tag names in the
+   URLs). An object is an `extra.tags` entry that carries its own url. #}
 {% component card_tags(tags, ul_cls: string = "") %}
 {%- if tags and tags | length > 0 %}
 <ul class="ibm-taglist ibm-taglist--inline {{ ul_cls }}">
   {%- for t in tags %}
-  {%- set slug = t | slugify -%}
-  <li>{{<taglink label={t} url={"/tags/" ~ slug ~ "/"}/>}}</li>
+  {%- if t is string %}
+  <li>{{<taglink label={t} url={get_taxonomy_url(kind="tags", term=t)}/>}}</li>
+  {%- else %}
+  <li>{{<taglink label={t.name} url={t.url}/>}}</li>
+  {%- endif %}
   {%- endfor %}
 </ul>
 {%- endif %}

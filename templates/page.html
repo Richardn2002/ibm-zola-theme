@@ -89,8 +89,7 @@
           <h2 class="eG9du">{{ page.extra?.tags_label | default(value="Tags") }}</h2>
           <ul class="ibm-taglist">
             {%- for t in page.taxonomies?.tags | default(value=[]) %}
-            {%- set slug = t | slugify -%}
-            {{<tag_li_arrow label={t} url={"/tags/" ~ slug ~ "/"}/>}}
+            {{<tag_li_arrow label={t} url={get_taxonomy_url(kind="tags", term=t)}/>}}
             {%- endfor %}
             {%- for t in page.extra?.tags | default(value=[]) %}
             {{<tag_li_arrow label={t.name} url={t.url}/>}}
@@ -101,8 +100,7 @@
           <h2 class="eG9du">{{ page.extra?.categories_label | default(value="Categories") }}</h2>
           <ul class="ibm-taglist">
             {%- for c in page.taxonomies?.categories | default(value=[]) %}
-            {%- set cslug = c | slugify -%}
-            {{<tag_li_arrow label={c} url={"/categories/" ~ cslug ~ "/"}/>}}
+            {{<tag_li_arrow label={c} url={get_taxonomy_url(kind="categories", term=c)}/>}}
             {%- endfor %}
             {%- for c in page.extra?.categories | default(value=[]) %}
             {{<tag_li_arrow label={c.name} url={c.url}/>}}
